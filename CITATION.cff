@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "What the causal set action measures at a spacetime boundary"
+abstract: "Unrefereed research candidate. For two-dimensional regions in one double-null chart with an arbitrary smooth positive conformal factor, the mean Benincasa-Dowker-Glaser causal set action of a Poisson sprinkling tends to half the integrated scalar curvature plus coth of the Lorentzian angle at each joint between a past and a future spacelike face, with error O(log(lambda)/lambda), which is attained; this proves the Dowker-Liu-Lloyd-Jones formula for lens-shaped regions with piecewise smooth faces meeting transversally, and kinks inside a face contribute nothing. Tangential joints with contact of order m give growth lambda^((m-1)/(2m)) with an explicit coefficient; two embedded timelike walls with null caps give sqrt(pi/8) lambda^(1/2) times proper time plus the curvature term, with no net corner term; a variance bound shows one dense sprinkling suffices for the smeared action."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-02"
+doi: "10.5281/zenodo.24749935"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24749935"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24749934"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/causal-set-action-boundary-joints"
+url: "https://evidencepress.org/releases/causal-set-action-boundary-joints/"
+license: CC0-1.0
+keywords:
+  - causal sets
+  - causal set action
+  - boundary terms
+  - Lorentzian angle
+  - continuum limit
+preferred-citation:
+  type: article
+  title: "What the causal set action measures at a spacetime boundary"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24749935"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

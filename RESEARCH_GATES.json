@@ -1,0 +1,354 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 2 December 2026 for 0.1.0-candidate from the dated searches and source reading of the internal AI-assisted review (2 December 2026), the claim-to-output binding and the paper (Sections 1, 7 and 8). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Proof of the DLL coth-angle formula, with error O(log(lambda)/lambda) attained, for lens-shaped regions in one double-null chart with arbitrary smooth positive conformal factor, bounded by a past and a future spacelike face that are piecewise smooth and meet transversally; null rectangles give one unit per joint",
+   "unit": "statement",
+   "paperLocation": "Theorems 1-2, Proposition 1, Remark 1",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar list of works citing Dowker-Liu-Lloyd-Jones arXiv:2501.00139 (two indexed: Yeats 2024; Boguna-Krioukov arXiv:2610.03247); arXiv and web search 2025-2026; the q5m-ai/causal-sets repository (commit 99a48ae); the Evidence Press corpus",
+     "query": "curved two-dimensional joint term BDG action proof; \"causal set action\" corner coth Lorentzian angle; tangential joint causal set action; timelike boundary causal set action constant term; smeared action variance; works citing DLL"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: DLL (arXiv:2501.00139v2), Benincasa-Dowker-Schmitzer (arXiv:1011.5191), Buck-Dowker-Jubb-Surya (arXiv:1502.05388), Dowker 2021 (arXiv:2007.13206), Machet-Wang (arXiv:2007.13192), Benincasa-Dowker (arXiv:1001.2725), Lehner-Myers-Poisson-Sorkin (arXiv:1609.00207), Moradi-Yazdi-Zilhao (arXiv:2407.03395), Sorkin (gr-qc/0703099, 1908.10022), Surya (arXiv:1903.11544), Last-Penrose (authors PDF)",
+     "query": "conjecture wording and locators (DLL Eqs. (55), (57), (64), (67)); timelike coefficient (DLL Eqs. (12), (13), (25), (29)); embedded and isolated regimes (DLL Sec. 2.4); smearing (DLL Eqs. (16)-(18), (22)); flat diamond limit (BDS eq. (1.1)); joint volume (Buck et al. eq. (58)); Hayward term (LMPS Eq. (2.89)); Mecke formula and Poincare inequality (Last-Penrose Thms 4.4, 18.7)"
+    }
+   ],
+   "closestPriorWork": "Dowker-Liu-Lloyd-Jones 2025 (conjecture from exact flat lozenges and triangles, Eq. (67)); Benincasa-Dowker-Schmitzer 2011 and Buck et al. 2015 (flat diamond / joint-volume law); Dowker 2021 and Machet-Wang 2021 (curvature corrections for small diamonds and selected geometries)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the conjecture and flat examples are DLL's; no proof beyond flat examples found in the works citing DLL or elsewhere"
+  },
+  {
+   "claim": "Tangential joints with contact of order m >= 2: E S = K_j lambda^((m-1)/(2m)) with explicit K_j > 0; exact crossover family to the finite-angle regime; infinitely flat contacts governed by the width distribution (transfer law)",
+   "unit": "statement",
+   "paperLocation": "Theorems 3-4, Proposition 2",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar list of works citing Dowker-Liu-Lloyd-Jones arXiv:2501.00139 (two indexed: Yeats 2024; Boguna-Krioukov arXiv:2610.03247); arXiv and web search 2025-2026; the q5m-ai/causal-sets repository (commit 99a48ae); the Evidence Press corpus",
+     "query": "curved two-dimensional joint term BDG action proof; \"causal set action\" corner coth Lorentzian angle; tangential joint causal set action; timelike boundary causal set action constant term; smeared action variance; works citing DLL"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: DLL (arXiv:2501.00139v2), Benincasa-Dowker-Schmitzer (arXiv:1011.5191), Buck-Dowker-Jubb-Surya (arXiv:1502.05388), Dowker 2021 (arXiv:2007.13206), Machet-Wang (arXiv:2007.13192), Benincasa-Dowker (arXiv:1001.2725), Lehner-Myers-Poisson-Sorkin (arXiv:1609.00207), Moradi-Yazdi-Zilhao (arXiv:2407.03395), Sorkin (gr-qc/0703099, 1908.10022), Surya (arXiv:1903.11544), Last-Penrose (authors PDF)",
+     "query": "conjecture wording and locators (DLL Eqs. (55), (57), (64), (67)); timelike coefficient (DLL Eqs. (12), (13), (25), (29)); embedded and isolated regimes (DLL Sec. 2.4); smearing (DLL Eqs. (16)-(18), (22)); flat diamond limit (BDS eq. (1.1)); joint volume (Buck et al. eq. (58)); Hayward term (LMPS Eq. (2.89)); Mecke formula and Poincare inequality (Last-Penrose Thms 4.4, 18.7)"
+    }
+   ],
+   "closestPriorWork": "DLL 2025 (coth(theta) diverges formally as theta -> 0; no statement about tangency)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no earlier treatment of tangential joints found"
+  },
+  {
+   "claim": "Two timelike walls with null caps, embedded regime: E S = sqrt(pi/8) T sqrt(lambda) + (1/2) int R dV + O(lambda^{-1/2}) with no net corner term; flat acceleration functional at order lambda^{-1/2}",
+   "unit": "statement",
+   "paperLocation": "Theorem 5, Remark 2, Proposition 3",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar list of works citing Dowker-Liu-Lloyd-Jones arXiv:2501.00139 (two indexed: Yeats 2024; Boguna-Krioukov arXiv:2610.03247); arXiv and web search 2025-2026; the q5m-ai/causal-sets repository (commit 99a48ae); the Evidence Press corpus",
+     "query": "curved two-dimensional joint term BDG action proof; \"causal set action\" corner coth Lorentzian angle; tangential joint causal set action; timelike boundary causal set action constant term; smeared action variance; works citing DLL"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: DLL (arXiv:2501.00139v2), Benincasa-Dowker-Schmitzer (arXiv:1011.5191), Buck-Dowker-Jubb-Surya (arXiv:1502.05388), Dowker 2021 (arXiv:2007.13206), Machet-Wang (arXiv:2007.13192), Benincasa-Dowker (arXiv:1001.2725), Lehner-Myers-Poisson-Sorkin (arXiv:1609.00207), Moradi-Yazdi-Zilhao (arXiv:2407.03395), Sorkin (gr-qc/0703099, 1908.10022), Surya (arXiv:1903.11544), Last-Penrose (authors PDF)",
+     "query": "conjecture wording and locators (DLL Eqs. (55), (57), (64), (67)); timelike coefficient (DLL Eqs. (12), (13), (25), (29)); embedded and isolated regimes (DLL Sec. 2.4); smearing (DLL Eqs. (16)-(18), (22)); flat diamond limit (BDS eq. (1.1)); joint volume (Buck et al. eq. (58)); Hayward term (LMPS Eq. (2.89)); Mecke formula and Poincare inequality (Last-Penrose Thms 4.4, 18.7)"
+    }
+   ],
+   "closestPriorWork": "DLL 2025 (leading coefficient sqrt(pi/8) in the embedded regime, Eqs. (12), (13), (25), and the corner heuristic -1/2 of Sec. 3.2); Benincasa-Dowker-Schmitzer 2011 (numerics on timelike boundaries)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the leading coefficient is DLL's; the curved finite term, the vanishing net corner contribution and the acceleration term are new within the searches"
+  },
+  {
+   "claim": "Variance bound Var(S_{rho,K}) <= C K^2 (1 + log K)^2 / rho for the conditionally smeared action; E S_{rho,K} = E S_K exactly; recovery of the limits from one sprinkling",
+   "unit": "statement",
+   "paperLocation": "Theorem 6, Corollary 1, Section 6",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar list of works citing Dowker-Liu-Lloyd-Jones arXiv:2501.00139 (two indexed: Yeats 2024; Boguna-Krioukov arXiv:2610.03247); arXiv and web search 2025-2026; the q5m-ai/causal-sets repository (commit 99a48ae); the Evidence Press corpus",
+     "query": "curved two-dimensional joint term BDG action proof; \"causal set action\" corner coth Lorentzian angle; tangential joint causal set action; timelike boundary causal set action constant term; smeared action variance; works citing DLL"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: DLL (arXiv:2501.00139v2), Benincasa-Dowker-Schmitzer (arXiv:1011.5191), Buck-Dowker-Jubb-Surya (arXiv:1502.05388), Dowker 2021 (arXiv:2007.13206), Machet-Wang (arXiv:2007.13192), Benincasa-Dowker (arXiv:1001.2725), Lehner-Myers-Poisson-Sorkin (arXiv:1609.00207), Moradi-Yazdi-Zilhao (arXiv:2407.03395), Sorkin (gr-qc/0703099, 1908.10022), Surya (arXiv:1903.11544), Last-Penrose (authors PDF)",
+     "query": "conjecture wording and locators (DLL Eqs. (55), (57), (64), (67)); timelike coefficient (DLL Eqs. (12), (13), (25), (29)); embedded and isolated regimes (DLL Sec. 2.4); smearing (DLL Eqs. (16)-(18), (22)); flat diamond limit (BDS eq. (1.1)); joint volume (Buck et al. eq. (58)); Hayward term (LMPS Eq. (2.89)); Mecke formula and Poincare inequality (Last-Penrose Thms 4.4, 18.7)"
+    }
+   ],
+   "closestPriorWork": "Sorkin 2007 and DLL 2025 (smearing, Eqs. (16)-(18), (22); fluctuations of the raw action grow, Sec. 2.7); Moradi-Yazdi-Zilhao 2025 (correlation decomposition of action fluctuations); Last-Penrose (Poincare inequality)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "smearing and the Poincare inequality are cited tools; the bound for the smeared BDG action is new within the searches and is not claimed sharp"
+  },
+  {
+   "claim": "Method: write the mean action as a pair integral of a kernel of the interval volume; in product-order regions intervals are coordinate rectangles; a Mellin transform in the density turns powers of lambda into poles of a geometric zeta function Z(s); joint terms come from the mixed second derivative of the overlap area of the region with its translate",
+   "unit": "method",
+   "paperLocation": "Section 1 (method paragraph), Section 2, Lemma 2",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar list of works citing Dowker-Liu-Lloyd-Jones arXiv:2501.00139 (two indexed: Yeats 2024; Boguna-Krioukov arXiv:2610.03247); arXiv and web search 2025-2026; the q5m-ai/causal-sets repository (commit 99a48ae); the Evidence Press corpus",
+     "query": "curved two-dimensional joint term BDG action proof; \"causal set action\" corner coth Lorentzian angle; tangential joint causal set action; timelike boundary causal set action constant term; smeared action variance; works citing DLL"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: DLL (arXiv:2501.00139v2), Benincasa-Dowker-Schmitzer (arXiv:1011.5191), Buck-Dowker-Jubb-Surya (arXiv:1502.05388), Dowker 2021 (arXiv:2007.13206), Machet-Wang (arXiv:2007.13192), Benincasa-Dowker (arXiv:1001.2725), Lehner-Myers-Poisson-Sorkin (arXiv:1609.00207), Moradi-Yazdi-Zilhao (arXiv:2407.03395), Sorkin (gr-qc/0703099, 1908.10022), Surya (arXiv:1903.11544), Last-Penrose (authors PDF)",
+     "query": "conjecture wording and locators (DLL Eqs. (55), (57), (64), (67)); timelike coefficient (DLL Eqs. (12), (13), (25), (29)); embedded and isolated regimes (DLL Sec. 2.4); smearing (DLL Eqs. (16)-(18), (22)); flat diamond limit (BDS eq. (1.1)); joint volume (Buck et al. eq. (58)); Hayward term (LMPS Eq. (2.89)); Mecke formula and Poincare inequality (Last-Penrose Thms 4.4, 18.7)"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "internal review records (re-review item m12) and web search",
+     "query": "Mellin transform asymptotics BDG action; set covariogram (overlap area with a translate) causal set; Mellin asymptotics harmonic sums"
+    }
+   ],
+   "closestPriorWork": "Mellin-transform asymptotics (e.g. Flajolet-Gourdon-Dumas 1995) and the set covariogram (Matheron 1975) are standard analysis tools; earlier causal-set computations (BDS 2011, DLL 2025) integrate directly for flat regions",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "application to curved-region BDG means not found elsewhere; the underlying tools are standard and are not claimed as new; the frozen manuscript does not cite general references for them (an optional framing noted by the re-review)"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Dowker, F., Liu, R. and Lloyd-Jones, D., Class. Quantum Grav. 42 (2025) 205006",
+   "usedFor": "conjecture, Lorentzian angle, flat lozenge and triangle limits, timelike coefficient, regimes, smearing, corner heuristic",
+   "readWhat": "arXiv:2501.00139v2 in full (equation and section numbers refer to it)",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/ae0be5",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Benincasa, D. M. T., Dowker, F. and Schmitzer, B., Class. Quantum Grav. 28 (2011) 105018",
+   "usedFor": "flat interval limit and normalisation",
+   "readWhat": "arXiv:1011.5191, eq. (1.1) and the flat-interval computation",
+   "evidenceLocator": "https://doi.org/10.1088/0264-9381/28/10/105018",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Buck, M., Dowker, F., Jubb, I. and Surya, S., Class. Quantum Grav. 32 (2015) 205004",
+   "usedFor": "flat Alexandrov interval: limit equals the joint volume in all dimensions",
+   "readWhat": "arXiv:1502.05388, abstract and eq. (58)",
+   "evidenceLocator": "https://doi.org/10.1088/0264-9381/32/20/205004",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Benincasa, D. M. T. and Dowker, F., Phys. Rev. Lett. 104 (2010) 181301",
+   "usedFor": "origin of the BDG action",
+   "readWhat": "arXiv:1001.2725",
+   "evidenceLocator": "https://doi.org/10.1103/PhysRevLett.104.181301",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Dowker, F., Class. Quantum Grav. 38 (2021) 075018",
+   "usedFor": "curvature corrections in selected geometries",
+   "readWhat": "arXiv:2007.13206",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/abc2fd",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Machet, L. and Wang, J., Class. Quantum Grav. 38 (2021) 015010",
+   "usedFor": "small diamonds with curvature",
+   "readWhat": "arXiv:2007.13192",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/abc274",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Lehner, L., Myers, R. C., Poisson, E. and Sorkin, R. D., Phys. Rev. D 94 (2016) 084046",
+   "usedFor": "Hayward joint term linear in the boost parameter",
+   "readWhat": "arXiv:1609.00207, Eq. (2.89)",
+   "evidenceLocator": "https://doi.org/10.1103/PhysRevD.94.084046",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Moradi, H., Yazdi, Y. K. and Zilhao, M., Class. Quantum Grav. 42 (2025) 045017",
+   "usedFor": "correlation decomposition of action fluctuations",
+   "readWhat": "arXiv:2407.03395 abstract and text",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/adacd4",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Sorkin, R. D., Does locality fail at intermediate length-scales? (2007)",
+   "usedFor": "smearing; intermediate-scale nonlocality",
+   "readWhat": "arXiv:gr-qc/0703099",
+   "evidenceLocator": "https://arxiv.org/abs/gr-qc/0703099",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Sorkin, R. D., Lorentzian angles and trigonometry including lightlike vectors (2019)",
+   "usedFor": "Lorentzian angles",
+   "readWhat": "arXiv:1908.10022",
+   "evidenceLocator": "https://arxiv.org/abs/1908.10022",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Surya, S., Living Rev. Relativ. 22 (2019) 5",
+   "usedFor": "causal set background",
+   "readWhat": "arXiv:1903.11544",
+   "evidenceLocator": "https://doi.org/10.1007/s41114-019-0023-1",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Last, G. and Penrose, M., Lectures on the Poisson process (Cambridge University Press, 2017)",
+   "usedFor": "Mecke formula (Thm 4.4), Poincare inequality (Thm 18.7)",
+   "readWhat": "authors' PDF, theorem numbers as cited",
+   "evidenceLocator": "https://doi.org/10.1017/9781316104477",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "q5m-ai, Continuum limits, formal proofs, and emergent dynamics in causal set theory (repository, commit 99a48ae)",
+   "usedFor": "scope of related restricted higher-dimensional results",
+   "readWhat": "README via the GitHub API at commit 99a48ae",
+   "evidenceLocator": "https://github.com/q5m-ai/causal-sets",
+   "date": "2026-12-02"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Smooth faces would exclude the DLL lozenges and triangles",
+   "closingQuestion": "Do kinks inside a face change the limit?",
+   "triedOrSearched": "closed in the revision round: Theorem 2 (kinks add nothing) and a curved kinked-lens test",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Chart order versus ambient causal order",
+   "closingQuestion": "When does the product order equal the causal order?",
+   "triedOrSearched": "closed: Lemma 1 (causally convex product chart)",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Quoted constants rested on floating-point evaluation",
+   "closingQuestion": "Can every quoted closed-form constant be certified cheaply?",
+   "triedOrSearched": "closed: certify_constants.py (Arb balls and exact rationals), including enclosures of the omitted Mellin pieces",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Faces with null pieces other than null rectangles; joints between a null and a spacelike face",
+   "closingQuestion": "Does the coth-angle law extend to transverse order-convex regions with null faces?",
+   "triedOrSearched": "not attempted beyond null rectangles; the Mellin bookkeeping changes at null pieces",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (1) in Section 8",
+   "whyNotClosedNow": "Open problem (1) in Section 8"
+  },
+  {
+   "limitation": "Individual corner terms where timelike walls meet null or spacelike faces",
+   "closingQuestion": "What does each corner contribute, and how does it depend on orientation?",
+   "triedOrSearched": "the net zero total is proved and checked on an exact flat strip (Remark 2); individual terms need a new decomposition",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (2) in Section 8",
+   "whyNotClosedNow": "Open problem (2) in Section 8"
+  },
+  {
+   "limitation": "Isolated regime for timelike walls",
+   "closingQuestion": "What are the coefficient and finite term when outside points are removed?",
+   "triedOrSearched": "the translation structure used here is lost; DLL report a different numerical coefficient",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (3) in Section 8",
+   "whyNotClosedNow": "Open problem (3) in Section 8"
+  },
+  {
+   "limitation": "Variance bound not sharp; nothing on the unsmeared action",
+   "closingQuestion": "What is the sharp variance of the smeared action, and is there a central limit theorem?",
+   "triedOrSearched": "sampling check shows faster decay than the bound; no proof attempted within the round",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (4) in Section 8",
+   "whyNotClosedNow": "Open problem (4) in Section 8"
+  },
+  {
+   "limitation": "Infinitely flat contacts outside the regularly varying class",
+   "closingQuestion": "What replaces the transfer law for other width distributions?",
+   "triedOrSearched": "Theorem 4 covers normalised slowly varying ell only",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (5) in Section 8",
+   "whyNotClosedNow": "Open problem (5) in Section 8"
+  },
+  {
+   "limitation": "Two dimensions and one chart only",
+   "closingQuestion": "Does the method extend to higher dimensions or several charts?",
+   "triedOrSearched": "no: intervals are no longer rectangles in higher dimensions",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (6) in Section 8",
+   "whyNotClosedNow": "Open problem (6) in Section 8"
+  },
+  {
+   "limitation": "Curved tangency not tested numerically",
+   "closingQuestion": "Is a numerical test of Theorem 3 in a curved metric needed?",
+   "triedOrSearched": "the flat family is exact and certified; the curved statement rests on the proof",
+   "estimatedCost": "days",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated as not done; the proof does not depend on it",
+   "whyNotClosedNow": "stated as not done; the proof does not depend on it"
+  },
+  {
+   "limitation": "Quadrature tables are floating point",
+   "closingQuestion": "Do the table values need interval certification?",
+   "triedOrSearched": "no: they are checks, not inputs to any proof; their limits are certified and two quadrature orders agree",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit checks exit non-zero; sabotaged copies exit 1 under -O (replay and CI)",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "arXiv, Semantic Scholar works citing DLL, web search and the Evidence Press corpus searched; Google Scholar not searched",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review panel, Codex (gpt-6-astra) and the lead",
+  "date": "2026-12-02",
+  "proposals": [
+   "cover the DLL lozenge and triangle by allowing kinks",
+   "compare wall corners with the DLL -1/2 heuristic",
+   "certify every quoted constant",
+   "formal statements for continuation and the first correction",
+   "frame the Mellin bookkeeping against standard literature"
+  ],
+  "actions": [
+   "done: Theorem 2 and kink_check.py",
+   "done: Remark 2 and strip_check.py",
+   "done: certify_constants.py",
+   "done: Theorems 1-6, Lemma 2, Propositions 1-3",
+   "not done (optional): listed in REVIEW_SUMMARY.md"
+  ]
+ }
+}

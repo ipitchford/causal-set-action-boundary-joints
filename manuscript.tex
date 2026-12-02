@@ -1,0 +1,1253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=teal]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\definecolor{ink}{HTML}{23565A}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\hypersetup{pdftitle={What the causal set action measures at a spacetime boundary},pdfauthor={Anonymous},pdfsubject={Continuum limits, joint angles and Poisson fluctuations in two-dimensional causal set gravity}}
+\begin{document}
+\begin{center}
+{\small\sffamily\color{ink} EVIDENCE PRESS \quad / \quad RESEARCH MANUSCRIPT}\par\vspace{11pt}
+{\LARGE\bfseries What the causal set action measures\\[3pt] at a spacetime boundary}\par\vspace{9pt}
+{\large Curved two-dimensional regions, kinked and tangent joints, and timelike walls}\par\vspace{8pt}
+{\normalsize Anonymous}\par\vspace{4pt}
+{\small DOI \href{https://doi.org/10.5281/zenodo.24749935}{10.5281/zenodo.24749935}}
+\end{center}
+
+\begin{abstract}
+In causal set theory a spacetime region is replaced by a random sample of
+its events, and the Benincasa--Dowker--Glaser action is a signed count of
+ordered pairs of sampled events. Dowker, Liu and Lloyd-Jones conjectured
+that, as the sampling density grows, the mean action of a two-dimensional
+region tends to half its integrated scalar curvature plus the hyperbolic
+cotangent of the Lorentzian angle at each joint where a past and a future
+spacelike boundary meet. We prove this formula, with error
+$O(\lambda^{-1}\log\lambda)$ at density $\lambda$, for every lens-shaped region
+of a single double-null chart, with an arbitrary smooth positive conformal factor,
+bounded by one past and one future spacelike face that are piecewise smooth graphs
+meeting transversally at two joints; the error order is attained. Kinks inside a boundary face
+contribute nothing, so the class contains the lozenges and spacelike
+triangles from which the conjecture was inferred. Null rectangles give the
+known joint value one. When the two faces meet tangentially with contact of
+finite order $m\ge2$, the mean instead grows as $\lambda^{(m-1)/(2m)}$, with
+an explicit positive coefficient; an exactly solvable family shows how a small
+opening angle cuts this growth off, and infinitely flat contacts with identical
+Taylor series can give different logarithmic laws. For two timelike walls
+with null end caps, in the embedded regime in which interval points outside the
+region are counted, the mean is $\sqrt{\pi\lambda/8}$ times the walls'
+proper time plus the curvature term, with no net contribution from the four corners. Finally, a
+variance bound for the conditionally smeared action shows that both terms can
+be recovered from one dense sprinkling at an intermediate smearing scale. All
+results concern the intrinsic order of one double-null chart, which coincides
+with the ambient causal order under a stated convexity condition.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\paragraph{The problem.}
+Causal set theory models spacetime at the smallest scales as a discrete set of
+events together with their order of causal precedence \cite{surya}. A standard
+way to connect it with general relativity starts from a smooth spacetime,
+scatters points through it by a Poisson process of density $\lambda$ (a
+\emph{sprinkling}), and keeps only the causal order among the points. One then
+asks whether quantities computed from the order alone reproduce the geometry
+that generated the sample. The most important such quantity is the action. In
+two dimensions the Benincasa--Dowker--Glaser (BDG) action of a finite causal
+set is
+\begin{equation}
+ S=2\,(N-2N_0+4N_1-2N_2),
+ \label{eq:action}
+\end{equation}
+where $N$ is the number of elements and $N_j$ is the number of ordered pairs
+$x\prec y$ with exactly $j$ elements strictly between them
+\cite{bd,bds,dll}. Large positive and negative counts cancel in
+\eqref{eq:action}. For a sprinkling, $S$ is a random variable, and the question
+is what its mean $\mathbb E S$ tends to as $\lambda\to\infty$, and how fast.
+
+\paragraph{Why it matters.}
+In a sum over causal sets weighted by $e^{iS}$, the action decides which
+discrete histories dominate. A necessary condition for recovering general
+relativity is that, for samples of a smooth spacetime, $S$ approximates the
+continuum gravitational action, including the terms carried by the boundary
+\cite{dll}. In two dimensions the bulk Einstein--Hilbert term
+$\tfrac12\int R\,dV$ is topological up to boundary contributions, so the
+boundary terms carry essentially all the geometric information the action can
+see. Knowing exactly which boundary features the discrete action measures,
+which it ignores and which make it diverge is therefore a basic test of the
+proposal.
+
+\paragraph{What was known.}
+For a flat causal diamond, whose boundary consists of four null segments
+meeting at two spacelike corners (\emph{joints}), the limiting mean is $2$,
+one unit per joint, in the normalisation \eqref{eq:action} \cite{bds} (whose
+action is half of \eqref{eq:action}); the analogous flat statement in every dimension
+is that the limit equals the volume of the joint \cite{buck}. Curvature
+corrections were computed for small diamonds and selected curved examples
+\cite{dowker,mw}. Dowker, Liu and Lloyd-Jones \cite{dll} then found that a joint
+between two \emph{spacelike} faces contributes more than one unit: from exact
+calculations on flat lozenges and spacelike triangles they conjectured that,
+for a two-dimensional globally hyperbolic region,
+\begin{equation}
+ \lim_{\lambda\to\infty}\mathbb E S=\tfrac12\int R\,dV+\sum_{\rm joints}\coth\theta_j,
+ \label{eq:dllconj}
+\end{equation}
+where $\theta_j$ is the Lorentzian angle between the past and future boundary
+tangents at joint $j$ \cite[Eq.~(67)]{dll} (Lorentzian angles in the sense of
+\cite{sorkinangle}; a null joint has $\theta=\infty$ and $\coth\theta=1$). They
+also gave evidence that a timelike boundary makes the mean diverge like
+$\sqrt\lambda$ times its proper length, with coefficient $\sqrt{\pi/8}$ in the
+regime in which interval points outside the region are counted
+\cite[Eqs.~(12), (13), (25)]{dll}, and they used Sorkin's smearing \cite{sorkin}
+to tame fluctuations in simulations \cite[Sec.~2.7]{dll}. No proof of
+\eqref{eq:dllconj} beyond flat examples was available, and nothing was known
+about what replaces $\coth\theta$ when the angle closes.
+
+\paragraph{What is new.}
+We work in one double-null chart $ds^2=-2f(u,v)\,du\,dv$ with $f>0$ smooth but
+otherwise arbitrary, and prove the following.
+\begin{enumerate}
+\item \emph{Transverse joints} (Theorems~\ref{thm:lens} and~\ref{thm:kink}).
+Formula \eqref{eq:dllconj} holds, with error $O(\lambda^{-1}\log\lambda)$, for
+null rectangles and for every region bounded by a past and a future spacelike
+face that are piecewise smooth and meet transversally. Kinks inside a face
+contribute nothing. The logarithmic error is attained, and its coefficient is
+explicit (Proposition~\ref{prop:correction}).
+\item \emph{Tangential joints} (Theorem~\ref{thm:cusp}). If the two faces meet
+with a common tangent and contact of finite order $m\ge2$, the mean diverges as
+$K_j\lambda^{(m-1)/(2m)}$ with an explicit $K_j>0$. An exact flat family gives the
+crossover between this growth and the finite-angle value
+(Proposition~\ref{prop:crossover}), and infinitely flat contacts obey a transfer
+law driven by how the width between the faces opens (Theorem~\ref{thm:flat}).
+\item \emph{Timelike walls} (Theorem~\ref{thm:wall}). For two embedded timelike
+walls closed by null caps, $\mathbb E S=\sqrt{\pi\lambda/8}\,T+\tfrac12\int R\,dV+O(\lambda^{-1/2})$,
+where $T$ is the total proper time of the walls; in flat space the
+$\lambda^{-1/2}$ coefficient is an acceleration functional of the walls
+(Proposition~\ref{prop:acc}).
+\item \emph{One sprinkling} (Theorem~\ref{thm:var}). The conditionally smeared
+action has variance at most $CK^2(1+\log K)^2/\rho$ at original density $\rho$
+and smearing density $K$, so a single dense sprinkling recovers the limits
+above, and two smearing scales separate proper time from curvature.
+\end{enumerate}
+Not covered here are faces with null pieces other than null rectangles,
+corners between timelike and null or spacelike faces taken one at a time, the
+isolated regime for timelike walls, regions needing more than one chart, the
+sharp variance of the unsmeared action, and dimensions above two.
+
+\paragraph{Method in one paragraph.}
+The mean action is an integral over pairs of points of a kernel evaluated at
+the volume of their causal interval. In the regions considered here (Lemma~\ref{lem:order})
+every interval is a coordinate rectangle, so a small volume arises either when the two points are
+close or when they are far apart along a nearly null direction. A Mellin
+transform in the density handles both cases at once: powers of $\lambda$
+correspond to poles of a geometric zeta function $Z(s)$, and two zeros of the
+transformed kernel remove the long, thin intervals at the orders that fix the
+continuum limit. Joint terms come from the mixed second derivative of the
+overlap area of the region with a translate of itself; tangential contacts and
+timelike walls produce poles at non-integer points.
+
+\paragraph{Roadmap.}
+Section~\ref{sec:setting} fixes the setting, proves that the chart order is the
+ambient causal order under a convexity condition, and derives the Mellin
+representation. Section~\ref{sec:geometry} proves the transverse-joint
+theorems, including kinked faces, and identifies the first correction.
+Section~\ref{sec:tangency} treats tangential and infinitely flat joints.
+Section~\ref{sec:walls} treats timelike walls. Section~\ref{sec:noise} bounds
+the variance of the smeared action. Section~\ref{sec:tests} reports numerical
+checks and the interval certification of the quoted constants, and
+Section~\ref{sec:discussion} discusses physical scope and open problems.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.97\linewidth]{boundaries.pdf}
+\caption{The four kinds of region studied (space horizontal, time upwards). A
+null diamond has two lateral joints. The middle examples have spacelike faces
+meeting either at a finite angle or with a common tangent. The fourth region
+has two timelike walls and null caps. Curves are illustrative; each theorem
+specifies its own class of metrics and boundaries.}
+\label{fig:regions}
+\end{figure}
+
+\section{Setting, causal order and the Mellin representation}
+\label{sec:setting}
+This section defines the regions, shows when the order used in the proofs is
+the true causal order, and writes the mean action as a contour integral.
+
+\paragraph{Metric and density.}
+Let a compact region $D$ lie in a time-oriented double-null chart with metric
+\[
+ ds^2=-2f(u,v)\,du\,dv,\qquad dV=f\,du\,dv,
+\]
+where both coordinates increase towards the future and $f>0$ extends smoothly
+to a neighbourhood of $D$. With this sign convention the scalar curvature is
+$R=2f^{-1}\partial_u\partial_v\log f$; the only nonzero Christoffel symbols are
+$\Gamma^u_{uu}=\partial_u\log f$ and $\Gamma^v_{vv}=\partial_v\log f$. Fix an
+area unit and let $\lambda$ be the numerical sprinkling density in that unit;
+taking the unit to be the volume of $D$ makes $\lambda$ the mean number of
+points. Limits are taken with the unit fixed; the coefficients of the
+finite-density corrections below depend on this choice.
+
+\paragraph{When the chart order is the causal order.}
+All proofs use the \emph{product order}: $x\preceq y$ if $u_x\le u_y$ and
+$v_x\le v_y$. The following lemma says when this is the causal order of the
+ambient spacetime.
+
+\begin{lemma}\label{lem:order}
+Let $(M,g)$ be a time-oriented two-dimensional spacetime and $U\subset M$ an
+open set that is causally convex in $M$ and is mapped by a double-null chart
+onto a product $I\times J$ of open intervals, with metric $-2f\,du\,dv$ as above.
+Then for $x,y\in U$, $y$ lies in the causal future of $x$ in $M$ if and only if
+$u_x\le u_y$ and $v_x\le v_y$. Consequently the causal interval between two
+points of $U$ is their coordinate rectangle.
+\end{lemma}
+
+\begin{proof}
+If $u_x\le u_y$ and $v_x\le v_y$, the path that first increases $v$ at fixed
+$u$ and then increases $u$ at fixed $v$ is a future-directed null path inside
+$I\times J$. Conversely, a future-directed causal curve from $x$ to $y$ stays in
+$U$ by causal convexity. Its tangent $\xi$ satisfies $-2f\xi^u\xi^v\le0$ and is future
+directed, so $\xi^u,\xi^v\ge0$; hence $u$ and $v$ do not decrease along it.
+\end{proof}
+
+If $D\subset U$ is moreover convex for the product order (it contains the
+rectangle between any two of its points with $x\preceq y$), the intervals that
+the action counts are full coordinate rectangles inside $D$. Without the
+hypotheses of Lemma~\ref{lem:order}, the theorems below still hold for the
+intrinsic product order of the chart, which is then a model rather than the
+ambient order. For instance, a region wrapping around a spatial circle needs
+more than one such chart.
+
+\paragraph{The regions.}
+We consider three kinds of region.
+\begin{enumerate}
+\item A \emph{null rectangle}, with sides on the two families of null lines. An
+affine coordinate change gives $D=[0,1]^2$.
+\item A \emph{spacelike lens}
+$D=\{a\le u\le b,\ l(u)\le v\le r(u)\}$, where $l$ (the past face) and $r$ (the
+future face) are smooth on $[a,b]$, meet only at $a$ and $b$, satisfy $r>l$
+inside, have slopes strictly negative and bounded away from zero, and satisfy
+$r'\ne l'$ at $a$ and $b$. Negative slopes make both faces spacelike. The
+points $u=a,b$ are the two \emph{joints}.
+\item A \emph{kinked lens}: as in (2), except that $l$ and $r$ are only
+continuous and piecewise smooth: there are finitely many points (\emph{kinks}) in
+$(a,b)$ such that on each closed subinterval between consecutive kinks or endpoints
+the face is the restriction of a smooth function on a neighbourhood of that subinterval.
+Every one-sided slope is strictly negative and bounded away from zero, and at
+$a$ and $b$ the one-sided slopes of $r$ and $l$ differ.
+\end{enumerate}
+In all three cases $D$ is convex for the product order. For a lens, if
+$x\preceq y$ lie in $D$, then $v\le v_y\le r(u_y)\le r(u)$ and
+$v\ge v_x\ge l(u_x)\ge l(u)$ for every $(u,v)$ in their rectangle, because $r$ and
+$l$ decrease. The flat lozenges and spacelike triangles of \cite[Secs.~7.1,
+7.3]{dll} are kinked lenses: their joints are the two corners of extreme $u$,
+and their remaining corners are kinks in one face.
+
+\paragraph{Joint angles.}
+At a joint $j$ write $P_j=-r'(j)$ and $Q_j=-l'(j)$ (one-sided values). The
+Lorentzian angle between the two spacelike tangents is
+\begin{equation}
+ \theta_j=\tfrac12\left|\log\frac{P_j}{Q_j}\right|,
+ \qquad
+ \coth\theta_j=\frac{P_j+Q_j}{|P_j-Q_j|}.
+ \label{eq:geomangle}
+\end{equation}
+This agrees with the definition $\cosh\theta=\vec a\cdot\vec b/(|\vec a||\vec b|)$
+used in \cite[Eq.~(57)]{dll}, since for tangents of slopes $-P$ and $-Q$ one has
+$\cosh\theta=(P+Q)/(2\sqrt{PQ})$. The conformal factor cancels, and a
+reparametrisation $u\mapsto U(u)$, $v\mapsto V(v)$ multiplies $P_j$ and $Q_j$ by
+the same factor.
+
+\paragraph{The Mellin representation.}
+For $x=(u,v)$ and $y=(u+h,v+k)$ with $h,k>0$ the coordinate rectangle between
+them has volume $hk\,\bar f(x,h,k)$, where
+\[
+ \bar f(x,h,k)=\int_0^1\!\!\int_0^1 f(u+th,v+wk)\,dt\,dw .
+\]
+The number of sprinkled points in this rectangle is Poisson with mean
+$\lambda hk\,\bar f$. The bivariate Mecke formula \cite[Thm.~4.4]{last} therefore gives
+\begin{align}
+ \tfrac12\mathbb E S
+  &=\lambda\int_D f+\lambda^2\int_{h,k>0}
+   \int_{D_{h,k}}f(x)f(x+(h,k))\,W(\lambda hk\,\bar f)\,dx\,dh\,dk,\label{eq:geomexact}\\
+ D_{h,k}&=D\cap(D-(h,k)),\qquad
+ W(z)=(-2+4z-z^2)e^{-z},\nonumber
+\end{align}
+with $dx=du\,dv$. Define
+\[
+ G_s(x,h,k)=f(x)f(x+(h,k))\,\bar f(x,h,k)^{-s},\qquad
+ A_s(h,k)=\int_{D_{h,k}}G_s(x,h,k)\,dx,
+\]
+and the geometric zeta function
+$Z(s)=\int_0^\infty\!\int_0^\infty h^{-s}k^{-s}A_s(h,k)\,dh\,dk$. The Mellin
+transform of the kernel is $\widehat W(s)=\int_0^\infty z^{s-1}W(z)\,dz=-(s-1)(s-2)\Gamma(s)$,
+and Mellin inversion on any line $0<c<1$ gives the pair term as
+\begin{equation}
+ \frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}
+ \lambda^{2-s}\widehat W(s)\, Z(s)\,ds.
+ \label{eq:geommellin}
+\end{equation}
+The compact support in the gaps, the positive lower bound on $\bar f$ and the
+exponential decay of $\Gamma$ on vertical lines justify the interchange of
+integrals. Moving the contour to the right, every pole of $\widehat W Z$ that is
+crossed contributes minus its residue (the line is traversed upwards). A double
+pole of $Z$ at $s$ produces a term $\lambda^{2-s}\log\lambda$ unless
+$\widehat W$ vanishes there. The zeros of $\widehat W$ at $s=1$ and $s=2$ are what
+make the continuum limit finite.
+
+\section{Transverse joints}
+\label{sec:geometry}
+This section proves the conjectured formula \eqref{eq:dllconj} for null
+rectangles and lenses, extends it to kinked faces, and computes the first
+correction.
+
+\begin{theorem}[Transverse joints]\label{thm:lens}
+Let $D$ be a null rectangle or a spacelike lens in the setting of
+Section~\ref{sec:setting}. Then
+\begin{equation}
+ \mathbb E S=\tfrac12\int_D R\,dV+J_D+
+ O_D\!\left(\frac{\log\lambda}{\lambda}\right),
+ \label{eq:geomlimit}
+\end{equation}
+where $J_D=2$ for a null rectangle and $J_D=\coth\theta_a+\coth\theta_b$ for a
+lens, with $\theta_j$ as in \eqref{eq:geomangle}. The implied constant depends on
+$f$ and $D$; it is not uniform as an opening angle tends to zero.
+\end{theorem}
+
+The proof has three steps: the analytic structure of $Z$
+(Lemma~\ref{lem:continuation}), the residue at $s=1$, and the double-pole
+coefficient at $s=2$.
+
+\begin{lemma}\label{lem:continuation}
+For a null rectangle or a lens, $Z(s)$ continues meromorphically to
+$\mathop{\rm Re}s>0$. Its poles lie at the positive integers and are at most
+double; the double-pole coefficient at the integer $j\ge1$ is
+\begin{equation}
+ D_j=[h^{j-1}k^{j-1}]A_j(h,k),
+ \label{eq:geomdouble}
+\end{equation}
+the indicated Taylor coefficient at the origin. Off its poles, $Z$ grows at most
+polynomially in $|\mathop{\rm Im}s|$ on every closed vertical strip.
+\end{lemma}
+
+\begin{proof}
+Split the gap quadrant with smooth cutoffs into the part where both gaps are
+small, the parts where exactly one is small, and the rest.
+
+\emph{Both gaps small.} We show that $A_s$ extends smoothly (one-sidedly) to a
+neighbourhood of the origin in $[0,\infty)^2$. For the rectangle this follows by
+integrating $x$ over $[0,1-h]\times[0,1-k]$. For a lens, the vertical range at
+fixed $u$ is $[l(u),r(u+h)-k]$; the constraints $v\le r(u)$ and $v+k\ge l(u+h)$
+hold automatically because the faces decrease. Write $d(u,h)=r(u+h)-l(u)$. For
+small $h,k\ge0$ the admissible $u$ form one interval $[\alpha(h,k),\beta(h,k)]$
+whose endpoints solve $d(u,h)=k$ near $a$ and $b$ respectively: the gap $r-l$ has
+a positive minimum on any compact interior subinterval and vanishes
+transversally at the endpoints, so the implicit function theorem gives smooth
+roots, and for positive gaps they lie in $[a,b-h]$ since $r(a+h)-l(a)<0$ and
+$r(b)-l(b-h)<0$. Hence $A_s(h,k)=\int_\alpha^\beta\int_{l(u)}^{r(u+h)-k}G_s\,dv\,du$ is
+smooth in $(h,k)$. With a smooth cutoff in each gap equal to one near zero,
+repeated Taylor subtraction in $h$ and $k$ continues this part of $Z$ across any
+finite set of positive integers. Each Taylor monomial $h^{n}$ or $k^{n}$ gives a
+simple pole $1/(n+1-s)$ in its own variable, so a monomial $h^{j-1}k^{j-1}$ gives
+the double pole at $j$ with coefficient \eqref{eq:geomdouble}; the
+$s$-dependence of $A_s$ only affects lower-order poles. For example, subtracting
+degree $n$ in each variable leaves a double remainder $O(h^{n+1}k^{n+1})$,
+holomorphic for $\mathop{\rm Re}s<n+2$, together with one-variable remainders and
+explicit pole terms.
+
+\emph{Exactly one gap small.} These parts have only simple poles at integers.
+For the rectangle this follows from the moving limits again. For a lens take $h$
+small and $k$ bounded below by $\delta>0$, with a complementary smooth cutoff
+$q(k)$ vanishing for $k<\delta$. At fixed $u$ integrate first over
+$0\le k\le d(u,h)$ and $l(u)\le v\le r(u+h)-k$ against $q(k)k^{-s}G_s$. The result
+is zero if $d(u,h)\le\delta$ and is smooth through $d=\delta$ because $q$ vanishes
+to all orders there; explicitly, the nonempty integral uses
+$k=\delta+t(d-\delta)$ and $v=l(u)+w(d-k)$ on the fixed unit square in $(t,w)$. The
+endpoint neighbourhoods in $u$ make no contribution for small $h$, so the
+remaining $u$-integral is smooth in $h$, even where $d$ has interior critical
+points. Exchanging the roles of $u$ and $v$ treats the other thin direction:
+the inverse graphs of both faces exist and are smooth because the slopes are
+bounded away from zero. The part with both gaps bounded below is entire in $s$.
+
+\emph{Growth.} On every closed vertical strip, each fixed number of
+derivatives of $\bar f^{-s}$ in the spatial and gap variables is bounded by a
+polynomial in $|s|$, since $\bar f$ is bounded above and below by positive constants;
+the same holds for $k^{-s}$ when $k\ge\delta$. These bounds apply to the
+fixed-domain formulas and to the subtracted remainders, and give polynomial
+growth of the continued $Z$ away from its poles.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lens}]
+By Lemma~\ref{lem:continuation} and the exponential decay of $\Gamma$, the
+contour in \eqref{eq:geommellin} may be moved to any fixed non-integer line on
+the right.
+
+\emph{The pole at $s=1$.} The double-pole coefficient is
+$D_1=A_1(0,0)=\int_D f$. Since $\widehat W(s)=(s-1)+O((s-1)^2)$, the product
+$\widehat WZ$ has a simple pole at $1$ with residue $\int_D f$, contributing
+$-\lambda\int_D f$; this cancels the one-point term in \eqref{eq:geomexact}. The
+simple poles of $Z$ at $1$ from the one-gap parts are removed by the same zero.
+
+\emph{The pole at $s=2$.} Put $L=\log f$. At $h=k=0$ the following identities
+hold at every $x\in D$:
+\[
+ G_2=1,\qquad \partial_hG_2=\partial_kG_2=0,\qquad
+ \partial_h\partial_kG_2=\tfrac12 L_{uv}.
+\]
+Indeed $\bar f_h=f_u/2$, $\bar f_k=f_v/2$ and $\bar f_{hk}=f_{uv}/4$ at the origin, so
+$(\log\bar f)_{hk}=L_{uv}/4$, and differentiating
+$\log G_2=L(x)+L(x+(h,k))-2\log\bar f$ gives all four identities. Hence, uniformly on $D$,
+$G_2=1+a(x)h^2+\tfrac12L_{uv}(x)hk+b(x)k^2+O((h+k)^3)$ with bounded $a,b$. Since
+$|D\setminus D_{h,k}|=O(h+k)$, the terms $ah^2$ and $bk^2$ contribute to $A_2$ only
+$h^2\int_Da+k^2\int_Db$ plus cubic terms, and the moving boundary of $D_{h,k}$
+contributes to $[hk]A_2$ only through the coordinate area:
+\[
+ D_2=\tfrac12\int_D L_{uv}\,du\,dv+[hk]\,|D_{h,k}|.
+\]
+For the rectangle $|D_{h,k}|=(1-h)(1-k)$, so the last coefficient is $1$. For a
+lens $|D_{h,k}|=\int_\alpha^\beta(r(u+h)-l(u)-k)\,du$. The integrand vanishes at
+$\alpha$ and $\beta$, so $\partial_k|D_{h,k}|=\alpha-\beta$, and differentiating the
+root equations gives the mixed derivative at the origin
+\begin{equation}
+ -\frac{r'(a)}{r'(a)-l'(a)}+\frac{r'(b)}{r'(b)-l'(b)}.
+ \label{eq:mixed}
+\end{equation}
+With $P_j,Q_j$ as in \eqref{eq:geomangle}, $Q_a>P_a$ and $P_b>Q_b$. Twice
+\eqref{eq:mixed} equals $\sum_j(P_j+Q_j)/|P_j-Q_j|$, the two constant terms
+produced by the rewriting cancelling, and each summand is $\coth\theta_j$. Since
+$\widehat W(2)=0$ and $\widehat W'(2)=-1$, the product $\widehat WZ$ has residue
+$-D_2$ at $s=2$, contributing $+D_2$ to $\tfrac12\mathbb ES$. Restoring the factor
+two in \eqref{eq:geomexact} and using
+$\tfrac12\int_D R\,dV=\int_D L_{uv}\,du\,dv$ gives the constant term of
+\eqref{eq:geomlimit}. The next pole is at $s=3$, where $Z$ has at most a double
+pole; shifting the contour to $\mathop{\rm Re}s=7/2$ leaves the error
+$O(\lambda^{-1}\log\lambda)$ (made explicit in
+Proposition~\ref{prop:correction}).
+\end{proof}
+
+\subsection{Kinks inside a face contribute nothing}
+This subsection extends Theorem~\ref{thm:lens} to faces with corners, which is
+the setting of the examples from which \eqref{eq:dllconj} was conjectured.
+
+\begin{theorem}[Kinked faces]\label{thm:kink}
+Let $D$ be a kinked lens. Then \eqref{eq:geomlimit} holds with
+$J_D=\coth\theta_a+\coth\theta_b$, computed from the one-sided slopes at the two
+joints. Kinks in the interior of either face add nothing to the limit, and the
+error remains $O_D(\lambda^{-1}\log\lambda)$.
+\end{theorem}
+
+\begin{proof}
+The proof of Theorem~\ref{thm:lens} used smoothness of the faces in three
+places: order convexity, the analytic structure of $Z$, and the coefficient
+$[hk]|D_{h,k}|$. Order convexity needs only monotonicity and was shown above for
+kinked lenses.
+
+\emph{Analytic structure.} Let $c_1<\dots<c_n$ be the kinks of $l$ and $r$ in
+$(a,b)$, and let $\delta_0>0$ be smaller than the distance from every kink to
+$\{a,b\}$, than every positive distance between two kinks, and than every positive
+difference among the values $l(c_i)$, $r(c_i)$, $l(a)$ and $l(b)$ (these control the
+order of the breakpoints in the exchanged sector below). Choose the gap
+cutoffs below $\delta_0$ and the joint neighbourhoods in the root argument free
+of kinks; near the joints the faces are smooth, so $\alpha$ and $\beta$ are smooth
+as before. For $0\le h<\delta_0$ split the $u$-integral defining $A_s$ at the
+kinks $c_i$ of $l$ and at the points $c_i-h$ coming from kinks of $r$. The
+relative order of these split points does not change for $0<h<\delta_0$: two of
+them can coincide only at $h=0$ (when a kink of $r$ and one of $l$ share the
+same $u$), and for $h>0$ their order is then fixed. On each piece, $l(u)$ and
+$r(u+h)$ are given by smooth functions of $(u,h)$, namely the smooth extensions of
+the relevant pieces of the faces, and the piece endpoints depend smoothly on
+$h$. Hence $A_s$ is a finite sum of integrals of smooth integrands over domains
+with smoothly moving limits, and is smooth on $[0,\delta_0)^2$ with the same
+polynomial bounds in $s$. Only one-sided Taylor expansions at the origin are used
+in Lemma~\ref{lem:continuation}, so its proof applies. The one-gap parts are
+treated in the same way: for small $h$ the integrand of the $u$-integral is a
+smooth function of $(u,h,l(u),r(u+h))$, and splitting at $c_i$ and $c_i-h$ makes
+it smooth in $h$. For small $k$ one exchanges the roles of $u$ and $v$; the
+inverse graphs of the faces are piecewise smooth with kinks at the finitely many
+values $l(c_i)$ and $r(c_i)$ and slopes bounded away from zero and infinity, and
+the same splitting applies.
+
+\emph{Joint coefficient.} The expansion of $G_2$ and the formula for $D_2$ do
+not involve the faces. In $|D_{h,k}|=\int_\alpha^\beta(r(u+h)-l(u)-k)\,du$ the
+integrand still vanishes at $\alpha$ and $\beta$, so again
+$\partial_k|D_{h,k}|=\alpha-\beta$, which depends only on the faces near the joints.
+Its $h$-derivative at the origin is \eqref{eq:mixed} with one-sided slopes, and
+the rest of the proof of Theorem~\ref{thm:lens} applies unchanged.
+\end{proof}
+
+\begin{remark}
+The theorem covers, for an arbitrary smooth positive conformal factor, the flat
+lozenge and spacelike triangle of \cite[Secs.~7.1--7.3]{dll}, whose flat limits
+$2n+1/(2n)$ for the two joints of the lozenge and $m$ per joint of the triangle
+\cite[Eqs.~(55), (64)]{dll} led to \eqref{eq:dllconj}. A face therefore enters
+the limit only through its tangent directions at the two joints; neither its
+kinks nor its extrinsic curvature appear. A finite-density check on a curved
+kinked lens is reported in Section~\ref{sec:tests}.
+\end{remark}
+
+\subsection{The first discretisation error}
+This subsection computes the $\lambda^{-1}\log\lambda$ term and shows that it is
+generically present.
+
+\begin{proposition}\label{prop:correction}
+For a null rectangle or a spacelike lens, write
+$Z(s)=D_3/(s-3)^2+C_3/(s-3)+O(1)$ near $s=3$, with $D_3$ as in
+\eqref{eq:geomdouble}. Then
+\begin{equation}
+ \mathbb E S=\tfrac12\int_D R\,dV+J_D+
+ \frac{-8D_3\log\lambda+8C_3+(24-8\gamma)D_3}{\lambda}
+ +O_D(\lambda^{-3/2}),
+ \label{eq:geomcorrection}
+\end{equation}
+where $\gamma$ is Euler's constant. On the unit square with
+$f_\eta=1+\eta uv$, $|\eta|<1$, one has $D_3(\eta)=\eta/2+O(\eta^2)$, so the
+logarithmic term is present for every sufficiently small $\eta\ne0$.
+\end{proposition}
+
+\begin{proof}
+Shift the contour to $\mathop{\rm Re}s=7/2$ and use $\widehat W(3)=-4$ and
+$\widehat W'(3)=4\gamma-12$; the double pole of $Z$ at $3$ gives the displayed
+term after the factor two. Continuing further gives inverse integer powers of
+$\lambda$ multiplied by polynomials of degree at most one in $\log\lambda$.
+For $f_\eta$, the continuum value is $2+\log(1+\eta)$, obtained by integrating
+$\partial_u\partial_v\log f_\eta$. Moreover
+\[
+ \left.\partial_\eta A_3(h,k)\right|_{\eta=0}
+ =(1-h)(1-k)\left(-\tfrac14+\tfrac12 hk\right):
+\]
+the average of $uv$ over a sub-rectangle is the product of its midpoint
+coordinates, the sum of its endpoint values is twice that product plus $hk/2$, and
+the midpoint product averages to $1/4$ over base points. Taking the
+$[h^2k^2]$ coefficient gives $D_3(\eta)=\eta/2+O(\eta^2)$.
+\end{proof}
+
+As an independent check, the flat mean is $2(1-e^{-\lambda})$ \cite{bds}, and
+direct differentiation of \eqref{eq:geomexact} in $\eta$ at $\eta=0$ gives
+\begin{equation}
+ \left.\partial_\eta\mathbb E S\right|_{\eta=0}
+ =\tfrac12\lambda e^{-\lambda}
+ +\lambda^2\int_0^1tW(\lambda t)
+       \big[-(1+t)\log t-2(1-t)\big]dt ,
+ \label{eq:geomcheck}
+\end{equation}
+after changing the two gap variables to their product $t=hk$; the bracket equals
+$\int_t^1(1-h)(1-t/h)\,dh/h$, and the midpoint contribution rescales the flat
+density by $1+\eta/4$. Extending the upper limit to infinity after $z=\lambda t$
+costs an exponentially small error, and $\widehat W(2)=0$, $\widehat W'(2)=-1$
+and the values at $3$ give $1+4(1-\gamma-\log\lambda)/\lambda$. Both the
+constant and the logarithmic coefficient agree with
+Proposition~\ref{prop:correction}.
+
+\section{Tangential joints}
+\label{sec:tangency}
+This section shows that when the two spacelike faces meet with a common
+tangent the mean action diverges, finds the exponent and coefficient, and
+studies the transition to a finite angle and to infinitely flat contact.
+
+\begin{theorem}[Tangential joints]\label{thm:cusp}
+Keep the lens hypotheses, except that at the left joint
+\[
+ r(a+x)-l(a+x)=c\,x^m+O(x^{m+1}),\qquad
+ r'(a)=l'(a)=-p,
+ \qquad c,p>0,\quad m\in\{2,3,\ldots\},
+\]
+while the right joint is transverse. Put
+\[
+ \alpha=1+\tfrac1m,\qquad s_*=\tfrac{2+\alpha}{2},\qquad
+ \delta=2-s_*=\tfrac{m-1}{2m},\qquad f_j=f(a,l(a)).
+\]
+Then
+\begin{equation}
+ \mathbb E S= K_j\lambda^\delta+O(\lambda^{\delta-\epsilon}),\qquad
+ K_j=\frac{m}{m+1}c^{-1/m}f_j^{\,2-s_*}p^{s_*-1}
+   \widehat W(s_*)\frac{\Gamma(1-s_*)^2}{\Gamma(2-2s_*)}>0,
+ \label{eq:cusplimit}
+\end{equation}
+for every $0<\epsilon<\min(\delta,1/(2m))$.
+\end{theorem}
+
+Reversing both null coordinates exchanges past and future and treats a right
+endpoint. If both joints are tangential with the same order the constants add;
+with unequal orders the larger order gives the larger power. Under
+$U'=A>0$, $V'=B>0$ one has $c\mapsto Bc/A^m$, $p\mapsto Bp/A$ and
+$f_j\mapsto f_j/(AB)$, and these factors cancel in $K_j$, as they must.
+
+\begin{proof}
+Use the continued $Z(s)$ of Lemma~\ref{lem:continuation}. The arguments for
+parts with a gap bounded below still apply; in particular a small fixed
+neighbourhood of the tangential joint contributes nothing when one gap is
+bounded below and the other tends to zero. To analyse the origin set
+\[
+ q=k+ph,\qquad t=ph/q\in[0,1],\qquad w=q^{1/m}.
+\]
+Extend both faces and $f$ smoothly a short distance beyond $D$, keeping $f>0$. As
+a smooth reference for $A_s$, integrate $u$ over $[a,b]$ and $v$ from $l(u)$ to
+$r(u+h)-k$ with its sign, even when the upper limit is below the lower one. The
+true overlap equals this integral plus corrections where the signed vertical
+width is negative. Since both slopes are negative, the extra region $u>b-h$ lies
+in the negative-width end region. At the transverse end the correction is smooth
+by the root argument of Lemma~\ref{lem:continuation}. At the left end it
+occupies $0\le x=u-a\le x_*(h,k)$.
+
+To control $x_*$ uniformly in the direction of approach, substitute $x=wz$. On
+bounded $z$ the signed width satisfies
+\[
+ w^{-m}\big(r(a+wz+h)-l(a+wz)-k\big)= c z^m-1+w E(w,z,t)
+\]
+with $E$ smooth for $0\le t\le1$; this follows by factoring the order-$m$ zero of
+$r-l$ and writing $r(a+x+h)-r(a+x)=-ph+O(h(x+h))$ with a smooth divided
+difference. The positive root $z=c^{-1/m}$ at $w=0$ is simple, so the implicit
+function theorem gives $x_*=w\,b(w,t)$ with $b(0,t)=c^{-1/m}$, smoothly and
+uniformly in $t$. There are no other roots near the joint: for fixed large
+$B>c^{-1/m}$ and $Bw\le x\ll1$ the term $cx^m$ dominates $q+O(x^{m+1}+h(x+h))$,
+while for $0\le x\le Bw$ the scaled equation has fixed sign away from its unique
+simple root.
+
+The left correction is the integral of $G_s$ over the reversed strip between
+$r(a+x+h)-k$ and $l(a+x)$ for $0\le x\le x_*$. Rescaling $x=wz$ and integrating
+the vertical coordinate affinely over its width gives
+\[
+ q^{\alpha}\left(C_s+q^{1/m}H_s(q^{1/m},t)\right),\qquad
+ C_s=f_j^{\,2-s}\int_0^{c^{-1/m}}(1-cz^m)\,dz
+     =f_j^{\,2-s}\frac{m}{m+1}c^{-1/m},
+\]
+where $H_s$ is smooth in both real variables up to $t=0,1$, entire in $s$, and has
+polynomially bounded derivatives on vertical strips; this follows from the
+fixed-domain integrals, the smooth root $b$, and the positive lower bound on the
+extended density. The gap measure transforms as
+\[
+ h^{-s}k^{-s}\,dh\,dk=p^{s-1}q^{1-2s}t^{-s}(1-t)^{-s}\,dq\,dt .
+\]
+Multiply the joint correction by a smooth radial cutoff equal to one at small
+$q$. The angular integral of the leading term, first for $\mathop{\rm Re}s<1$,
+continues to the beta function $B(1-s,1-s)=\Gamma(1-s)^2/\Gamma(2-2s)$, and the
+radial integral contributes a simple pole at $s_*$ with residue $-1/2$. The
+remainder is holomorphic in $1<\mathop{\rm Re}s<\min(2,s_*+1/(2m))$: one may
+subtract the endpoint values of its smooth angular amplitude with a smooth
+partition near $t=0,1$, after which the angular remainder converges for
+$\mathop{\rm Re}s<2$ uniformly in small $q$, the explicit endpoint integrals have
+at most a simple pole at $1$, and the extra radial factor $q^{1/m}$ gives the
+stated strip. This also gives polynomial vertical growth.
+
+The smooth reference and transverse correction give double poles only at
+integers. At $s=1$ the double coefficient is still $\int_D f$, since the joint
+correction vanishes at the origin and has at most a simple pole there, and the
+point term cancels as before. Shift the contour to $s_*+\epsilon$ with $\epsilon$
+as stated. The negative residue at $s_*$ in \eqref{eq:geommellin}, multiplied by
+the factor two in \eqref{eq:geomexact}, gives \eqref{eq:cusplimit}. Since
+$1<s_*<2$ and $-2<2-2s_*<-1$, both $\widehat W(s_*)=-(s_*-1)(s_*-2)\Gamma(s_*)$
+and the gamma ratio are positive.
+\end{proof}
+
+\paragraph{An exact flat family.}
+For an independent check take $0\le u\le1$, $l(u)=-u$, $r(u)=-u+F(u)$ with
+$F(u)=[u(1-u)]^m$ and $f=1$. Both joints have contact order $m$ with $c=p=1$, and
+the slopes stay strictly negative. At fixed gaps put $q=h+k$ and $y=u+h$; the
+overlap has coordinate area $\int_0^1(F(y)-q)_+\,dy$, because $F(y)\le y$ ensures
+that $F(y)>q$ implies $y>h$. Integrating the angular variable, then $q$ and $y$,
+gives the exact meromorphic function
+\[
+ Z_m(s)=
+ \frac{B(1-s,1-s)\,B(1+m(3-2s),\,1+m(3-2s))}
+ {(2-2s)(3-2s)},
+\]
+first for $0<\mathop{\rm Re}s<1$. The second beta factor produces the pole at
+$s_*$. For $m=2$ the two joints give $\mathbb ES/\lambda^{1/4}\to2K_j=2.27201407718\ldots$
+(certified, Section~\ref{sec:tests}). The approach is slow even in flat space:
+the exact Mellin integral, evaluated on $\mathop{\rm Re}s=1.6$ after the
+point-term cancellation and before crossing the tangency pole, gives ratios
+$2.51963145$, $2.31292973$ and $2.27602329$ at densities $10^5$, $10^8$ and
+$10^{12}$, and direct integration of the original Poisson kernel at density
+$10^5$ gives $\mathbb ES=44.80608725$, agreeing with the Mellin integral to the
+digits shown.
+
+\subsection{How a small opening angle cuts off the growth}
+This subsection gives an exact finite-density formula for flat lenses with one
+straight face and uses it to describe the passage from tangency to a finite
+angle.
+
+For the flat family $l(u)=-u$, $r(u)=-u+F(u)$, suppose $0\le F(u)\le u$,
+$F(0)=F(1)=0$ and $r$ strictly decreasing. The overlap is still
+$\int_0^1(F(y)-q)_+\,dy$ with $q=h+k$, and the exact mean is one real integral:
+\begin{equation}
+  \mathbb E S=2\sqrt{\lambda}\int_0^1 H\big(\sqrt{\lambda}F(y)\big)\,dy,
+  \quad
+  H(z)=\frac{d}{dz}\{z\mathcal D(z/2)\},
+  \quad \mathcal D(x)=e^{-x^2}\int_0^x e^{t^2}\,dt ,
+ \label{eq:cuspDawson}
+\end{equation}
+where $\mathcal D$ is Dawson's integral. To verify it, integrate first in $h/q$,
+insert the overlap in \eqref{eq:geomexact} and rescale $q$ by $\sqrt\lambda$; the
+resulting kernel is
+\[
+ H(z)=z+\int_0^z r(z-r)\!\int_0^1 W(r^2t(1-t))\,dt\,dr .
+\]
+With $U(x)=\int_0^1e^{-xt(1-t)}dt=2\mathcal D(\sqrt{x}/2)/\sqrt{x}$ the inner
+integral is $-(x^2U(x))''$ at $x=r^2$, and integration gives
+$H(z)=z/2+(1-z^2/2)\mathcal D(z/2)$, consistent with $\mathcal D'(x)=1-2x\mathcal D(x)$.
+From $\mathcal D(z/2)=\tfrac z4\int_0^1 e^{-z^2t/4}(1-t)^{-1/2}dt$ one gets
+$\mathcal D(z/2)=z^{-1}+2z^{-3}+12z^{-5}+O(z^{-7})$, hence $H=O(z^{-3})$ at
+infinity, $H=O(z)$ at zero, and $\int_0^\infty H(z)\,dz=1$.
+
+\begin{proposition}[Crossover]\label{prop:crossover}
+Let $G(u)=u(1-u)$ and $F_\varepsilon=G^m+\varepsilon G$ with $0\le\varepsilon<1/2$,
+so that $\varepsilon>0$ opens both joints to a finite angle. In the joint limit
+$\lambda\to\infty$, $\varepsilon\lambda^\delta\to\eta\in[0,\infty)$,
+\begin{equation}
+ \frac{\mathbb E S}{\lambda^\delta}\longrightarrow \Phi_m(\eta)=4\int_0^\infty H(\eta y+y^m)\,dy .
+ \label{eq:cuspcrossover}
+\end{equation}
+Moreover $\Phi_m(0)$ is the two-joint coefficient of Theorem~\ref{thm:cusp}
+and $\eta\Phi_m(\eta)\to4$ as $\eta\to\infty$.
+\end{proposition}
+
+\begin{proof}
+By symmetry it suffices to treat the left half of the interval, with
+$y=\lambda^{1/(2m)}u$. With $L=\lambda^{1/(2m)}$ the argument of $H$ is
+$[y(1-y/L)]^m+(\varepsilon\lambda^\delta)\,y(1-y/L)$, which is at least $(y/2)^m$
+for $0\le y\le L/2$. The integrands are dominated by $C/(1+y^{3m})$, and dominated
+convergence gives \eqref{eq:cuspcrossover}. At $\eta=0$ it gives the coefficient
+of Theorem~\ref{thm:cusp}. For large $\eta$, substituting $s=\eta y$ and
+dominating by $C/(1+s^3)$ gives $\eta\Phi_m(\eta)\to4\int_0^\infty H=4$.
+\end{proof}
+
+The large-$\eta$ limit matches the finite-angle theory: at fixed $\varepsilon>0$
+the joints have slope pairs $(-1,-1+\varepsilon)$ and $(-1,-1-\varepsilon)$, so
+Theorem~\ref{thm:lens} gives
+$J_D=(2-\varepsilon)/\varepsilon+(2+\varepsilon)/\varepsilon=4/\varepsilon$, in agreement
+with $\eta\Phi_m(\eta)\to4$. The limits do not commute: letting
+$\lambda\to\infty$ first at fixed $\varepsilon>0$ sends $\mathbb ES/\lambda^\delta$
+to zero, while setting $\varepsilon=0$ first gives a strictly positive limit. For
+$m=2$, $\Phi_2(1)=1.947375983$ (certified), against $1.9494302915$ for the
+rescaled finite-density mean at $\lambda=10^{12}$ and $\varepsilon=10^{-3}$.
+
+\subsection{Infinitely flat contacts}
+\label{sec:flatcontact}
+This subsection shows that when the faces touch to infinite order the
+divergence is governed by how the width between them opens, not by any Taylor
+coefficient.
+
+In the flat family with lower face $-u$, let $\mu$ be the image of Lebesgue
+measure on $[0,1]$ under the width $u\mapsto F(u)$. Assume $\mu$ has no atom at
+zero and, on some interval $(0,x_0]$, a density $w(x)$ (counting all inverse
+branches) with
+\[
+ w(x)= x^{\nu-1}\ell(1/x)\,(1+o(1))\quad(x\to0),\qquad 0\le\nu<1,
+\]
+where $\ell$ is \emph{normalised slowly varying}: for some $y_0>0$, $c>0$ and a
+continuous $\omega(t)\to0$,
+$\ell(y)=c\exp\!\big(\int_{y_0}^y\omega(t)\,dt/t\big)$ for $y\ge y_0$.
+
+\begin{theorem}[Infinitely flat contact]\label{thm:flat}
+Under these assumptions, with $L=\sqrt\lambda$,
+\begin{equation}
+  \mathbb E S\sim 2L^{1-\nu}\ell(L)\, I_\nu,\qquad
+  I_\nu=\int_0^\infty H(z)z^{\nu-1}dz=(1-\nu)2^{\nu-2}\Gamma\!\left(\tfrac{1+\nu}2\right)
+          B\!\left(\tfrac12,\tfrac{1-\nu}2\right)>0.
+  \label{eq:transfer}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:cuspDawson}, $\mathbb ES=\int 2LH(Lx)\,\mu(dx)$. Since $H$ is
+bounded and $H(z)=O(z^{-3})$, widths above $x_0$ contribute $O(L^{-2})$. For the
+rest substitute $z=Lx$:
+\[
+ \frac{1}{L^{1-\nu}\ell(L)}\int_0^{x_0}2LH(Lx)w(x)\,dx
+ =\int_0^{Lx_0}2H(z)z^{\nu-1}\frac{\ell(L/z)}{\ell(L)}(1+o(1))\,dz .
+\]
+Fix $0<e<\min(1+\nu,3-\nu)$ and take $x_0$ so small that $|\omega(t)|\le e$
+for $t\ge1/x_0$ and the factor $(1+o(1))$ lies in $[1/2,2]$. For $L/z\ge1/x_0$
+and $L\ge1/x_0$ the representation of $\ell$ gives
+$\ell(L/z)/\ell(L)=\exp(-\int_{L/z}^{L}\omega(t)\,dt/t)\le\max(z^e,z^{-e})$, so
+the integrand is dominated by $4|H(z)|z^{\nu-1}\max(z^e,z^{-e})$, which is
+integrable because $H=O(z)$ at zero and $O(z^{-3})$ at infinity. Since
+$\ell(L/z)/\ell(L)\to1$ for each $z$, dominated convergence gives
+\eqref{eq:transfer} with $I_\nu=\int_0^\infty H(z)z^{\nu-1}dz$. Integration by
+parts gives $I_\nu=(1-\nu)\int_0^\infty z^{\nu-1}\mathcal D(z/2)\,dz$; inserting
+$\mathcal D(z/2)=(z/2)\int_0^1\exp[-z^2(1-t^2)/4]\,dt$ and integrating first in
+$z$ gives the closed form.
+\end{proof}
+
+For an example, set $F(u)=\kappa\exp[-\{u(1-u)\}^{-a}]$ inside $(0,1)$ and
+$F(0)=F(1)=0$, with $a>0$ and $\kappa>0$ so small that $\sup|F'|<1$, which also
+gives $F(u)\le u$. Near zero the left inverse branch is
+$g(x)=\big(1-\sqrt{1-4[\log(\kappa/x)]^{-1/a}}\big)/2$; the right branch has the
+same density, so $w(x)=2g'(x)\sim 2/[a\,x\,(\log(1/x))^{1+1/a}]$. This is the case
+$\nu=0$ with $\ell(y)=(2/a)(\log y)^{-1-1/a}$ for $y>1$, which is normalised
+slowly varying with $\omega(t)=-(1+1/a)/\log t$, and $I_0=\pi^{3/2}/4$, so
+\begin{equation}
+ \mathbb E S\sim \frac{\pi^{3/2}}{a}\,
+ \frac{\sqrt\lambda}{(\log\sqrt\lambda)^{1+1/a}} .
+ \label{eq:flatcontact}
+\end{equation}
+Every derivative of every one of these widths vanishes at both ends, and all
+tangent directions agree, yet changing $a$ changes the power of the logarithm.
+How the gap opens near a joint therefore carries information that the derivatives
+at the joint cannot recover.
+
+\section{Two timelike walls}
+\label{sec:walls}
+This section treats regions bounded by two timelike curves, where the mean
+action diverges like the square root of the density, and identifies the finite
+term that remains.
+
+Take $D=\{a\le u\le b,\ l(u)\le v\le r(u)\}$ with smooth $l,r$ satisfying $r-l>0$
+on the closed interval and $l',r'>0$ there. The graphs of $l$ and $r$ are the two
+timelike walls, and the null segments $u=a$ and $u=b$ close the region. Sprinkle
+an ambient coordinate rectangle that contains $D$ and all rectangles between its
+points, with smooth positive $f$ and the product order there. Count $N$ and the
+two endpoints of each pair in $D$, but count the intervening points in the ambient
+sprinkling. This is the \emph{embedded} regime of \cite[Sec.~2.4]{dll}; removing
+exterior points before counting (the isolated regime) changes the observable.
+Put
+\[
+ T=\sum_{d=l,r}\int_a^b\sqrt{2 f(u,d(u))\,d'(u)}\,du,
+ \qquad H_D=\tfrac12\int_D R\,dV ,
+\]
+so that $T$ is the total proper time along the two walls.
+
+\begin{theorem}[Timelike walls]\label{thm:wall}
+In the embedded regime,
+\begin{equation}
+  \mathbb E S=\sqrt{\pi/8}\,T\sqrt{\lambda}+H_D+O_D(\lambda^{-1/2}).
+  \label{eq:wall}
+\end{equation}
+\end{theorem}
+
+The leading coefficient is the one found for special flat walls in
+\cite[Eqs.~(13), (25), (29)]{dll}. The theorem extends it to curved walls and
+metrics and identifies the finite remainder: the curvature integral, with no
+contribution from the four corners where walls meet caps.
+
+\begin{proof}
+\emph{Where the extra pole comes from.} Representation \eqref{eq:geommellin}
+still applies because intervals are measured in the ambient rectangle. At small
+$h,k$ take a smooth reference overlap with $a\le u\le b-h$ and
+$l(u)\le v\le r(u+h)-k$. The true overlap subtracts two strips: the lower one
+begins at $l(u)$ and has width $(l(u+h)-l(u)-k)_+$, the upper one begins at
+$r(u)$ and has width $(r(u+h)-r(u)-k)_+$, where $x_+=\max(x,0)$. The positive
+minimum of $r-l$ makes them disjoint for all small gaps. For a face $d$ put
+$q_h(u)=(d(u+h)-d(u))/h$, continued by $d'(u)$ at $h=0$. In a strip set
+$k=hq_ht$ and $v=d(u)+hq_h(1-t)w$. Apart from smooth cutoffs equal to one at the
+origin, the strip contributes to $Z$, before subtraction,
+\begin{equation}
+ \int h^{2-2s}dh\int_a^{b-h}du\,q_h^{2-s}
+ \int_0^1t^{-s}(1-t)\int_0^1 G_s(x,h,hq_ht)\,dw\,dt.
+ \label{eq:wallstrip}
+\end{equation}
+The $h$- and $t$-integrals continue by Taylor subtraction, with radial poles at
+$(3+j)/2$, $j=0,1,\ldots$, and angular poles at positive integers. Near $h=0$
+the $k$ cutoff equals one on the strip because $q_h$ is bounded. The pole at
+$s=3/2$ is simple. Its angular factor is the continuation of
+$\int_0^1t^{-s}(1-t)\,dt=1/((1-s)(2-s))$, equal to $-4$ there, and the radial
+factor has residue $-1/2$, so each strip contributes
+$+2\int_a^b\sqrt{f(u,d(u))d'(u)}\,du$ to the residue before subtraction. Since
+$\widehat W(3/2)=\sqrt\pi/8$, the signs from subtraction and from the contour
+shift give the first term of \eqref{eq:wall}.
+
+\emph{Why the finite boundary terms cancel.} At $s=1$ only the reference part
+has a double pole, with coefficient $\int_D f$, and the point term cancels as
+before. At $s=2$ the reference part has double coefficient
+$\tfrac12\int_D(\log f)_{uv}\,du\,dv+1$, since its coordinate area
+$\int_a^{b-h}(r(u+h)-k-l(u))\,du$ has $k$-derivative $-(b-a-h)$. In
+\eqref{eq:wallstrip} the double pole at $2$ comes only from the coefficient of
+$ht$ in the smooth amplitude multiplying $h^{2-2s}t^{-s}$, evaluated at $s=2$,
+where $q_h^{2-s}=1$. Because $G_2(x,0,0)=1$ and the first gap derivatives
+vanish, the amplitude integrated in $u$ and $w$ is $(b-a-h)(1-t)$ to first order
+in $h$, with coefficient $+1$ for $ht$. The two singular integrals contribute
+$1/((4-2s)(2-s))$, whose double coefficient is $1/2$. Subtracting the two strips
+removes the $+1$ of the reference overlap and leaves the curvature integral in
+\eqref{eq:wall} after restoring the factor two.
+
+\emph{The remaining sectors.} Parts with exactly one small gap have only simple
+integer poles. For small $h$, slice the two endpoints independently at $u$ and
+$u+h$ between their smooth graphs; the factor $k^{-s}$ times a cutoff away from
+zero extends smoothly by zero to all signed $k=v'-v$, and integration over two
+rescaled unit intervals and over $u\in[a,b-h]$ leaves a smooth function of $h$.
+For small $k$, slice at $v$ and $v+k$; the horizontal limits are the clipped
+inverses of $r$ and $l$, which are piecewise smooth. Splitting the $v$-interval
+at their fixed breakpoints and at the translates of those breakpoints by $-k$,
+whose order is fixed for small $k>0$, and rescaling each piece proves one-sided
+smoothness at $k=0$. A smooth extension of $f$ to a slightly larger box may be
+used with the cutoffs. These operations satisfy the stripwise polynomial bounds
+of Lemma~\ref{lem:continuation}. Shifting the contour past $5/2$ but short of $3$
+leaves the possible simple pole at $5/2$ as an $O_D(\lambda^{-1/2})$ term.
+\end{proof}
+
+\begin{remark}[Corners]\label{rem:corners}
+The region has four corners where a timelike wall meets a null cap, and
+Theorem~\ref{thm:wall} shows that together they add nothing to the finite term.
+For a flat triangle with one timelike and two null edges, \cite[Sec.~3.2]{dll}
+suggested a contribution $-\tfrac12$ from each timelike--null corner, to
+compensate the null--null joint. Theorem~\ref{thm:wall} shows that such a value
+cannot hold for all four corner orientations of a strip; if corner contributions
+are local and additive, they must depend on the orientation of the corner. We do
+not determine the individual corner terms. An exact flat check confirms the zero
+total: for $D=\{0\le u\le1,\ u\le v\le u+2\}$ the overlap is
+$(1-h)(2-|k-h|)_+$, $T=2\sqrt2$, and integrating by parts twice in $k$ gives
+\[
+ \tfrac12\mathbb ES=2\lambda+\lambda^2\int_0^1(1-h)\big[2h^2e^{-\lambda h^2}-(h+2)^2e^{-\lambda h(h+2)}\big]\,dh
+ =\tfrac12\sqrt{\pi\lambda}-\frac{3}{4\lambda}+O(\lambda^{-2}),
+\]
+with no constant term; the supplementary script \texttt{strip\_check.py} confirms
+$\lambda(\mathbb ES-\sqrt{\pi\lambda})\to-3/2$ numerically.
+\end{remark}
+
+\subsection{The first correction detects acceleration}
+\label{sec:acceleration}
+This subsection computes the $\lambda^{-1/2}$ term of \eqref{eq:wall} in flat
+space and shows that it measures the proper acceleration of the walls.
+
+\begin{proposition}\label{prop:acc}
+Let $f=1$ and write $p=d'$ for the slope of a wall $d\in\{l,r\}$, primes denoting
+$u$-derivatives. Then
+\begin{align}
+ \mathbb E S&=\sqrt{\pi\lambda/8}\,T
+       +\lambda^{-1/2}\sum_{d=l,r} C[d]
+       +O_D(\lambda^{-1}\log\lambda), \label{eq:flatwallacc}\\
+ C[d]&=-\frac{3\sqrt\pi}{4}
+ \left(\left[\frac{p'}{12p^{3/2}}\right]_a^b
+        +\frac{1}{32}\int_a^b\frac{(p')^2}{p^{5/2}}\,du\right).
+ \label{eq:accwall}
+\end{align}
+\end{proposition}
+
+With $d\tau=\sqrt{2p}\,du$ the signed proper acceleration of the wall, positive
+for increasing slope, is $\kappa=p'/(2\sqrt2\,p^{3/2})$, so
+$C[d]=-\tfrac{\sqrt{2\pi}}{8}[\kappa]_a^b-\tfrac{3\sqrt{2\pi}}{32}\int\kappa^2\,d\tau$.
+If the acceleration vanishes at the caps, $C[d]<0$ for every non-affine wall: at
+this order the discrete action penalises accelerated boundaries.
+
+\begin{proof}
+At $s=5/2$ we have $G_s=1$, and the angular factor in \eqref{eq:wallstrip}
+continues to $4/3$. The radial coefficient of $h^2$ comes from
+\[
+ [h^2]\int_a^{b-h}q_h^{-1/2}\,du
+ =\int_a^b\left(-\frac{p''}{12p^{3/2}}
+                +\frac{3(p')^2}{32p^{5/2}}\right)du ,
+\]
+using $q_h=p+hp'/2+h^2p''/6+O(h^3)$; the two endpoint corrections from the moving
+upper limit cancel. Integration by parts gives the negative of the bracket in
+\eqref{eq:accwall}. The radial pole has residue $-1/2$ and
+$\widehat W(5/2)=-9\sqrt\pi/16$, and the strip subtraction, the contour orientation
+and the factor two give the multiplier $3\sqrt\pi/4$. At $s=3$ the remaining terms
+have poles of order at most two, and moving the contour slightly past $3$ gives the
+remainder in \eqref{eq:flatwallacc}.
+\end{proof}
+
+For an independent check take $0\le u\le1$, $l=d$, $r=d+2$ and
+$d'(u)=[1+u^2(1-u)^2]^{-4}$. Both endpoint accelerations vanish. With
+$g=p^{-1/4}$ one has $(p')^2p^{-5/2}=16(g')^2$ and $\int_0^1(g')^2du=2/105$
+exactly, so $\sum C[d]=-\sqrt\pi/70=-0.0253207\ldots$. At fixed $h,u$ put
+$z=d(u+h)-d(u)$ and $g_h(k)=k^2e^{-\lambda hk}$. The overlap as a function of $k$
+is $(2-|k-z|)_+$ and $W(\lambda hk)=-g_h''(k)$, so integrating the original
+Poisson kernel by parts twice, using $0\le z<2$, gives the exact formula
+\[
+ \tfrac12\mathbb E S=2\lambda+
+ \lambda^2\int_0^1\!dh\int_0^{1-h}\!
+    \big[2g_h(z)-g_h(z+2)\big]du .
+\]
+Numerical integration gives
+$\sqrt\lambda(\mathbb E S-\sqrt{\pi\lambda/8}\,T)$ equal to $-0.03807$,
+$-0.02937$ and $-0.02660$ at densities $10^5$, $10^6$ and $10^7$, approaching
+$-0.02532$ at the rate allowed by \eqref{eq:flatwallacc}.
+
+\section{What one sprinkling can measure}
+\label{sec:noise}
+The theorems above concern a mean over independent sprinklings. This section
+gives a condition under which a single dense sprinkling recovers that mean, using
+the smeared action introduced to tame fluctuations \cite{sorkin}
+\cite[Eqs.~(16)--(17)]{dll}.
+
+Let $X$ be a sprinkling at numerical density $\rho$, choose an effective density
+$K\le\rho$, and retain each point of $X$ independently with probability
+$p=K/\rho$; call the retained configuration $Y$. Define the smeared action
+$S_{\rho,K}=\mathbb E[S(Y)\mid X]$. It is a function of $X$ alone: with
+$c=(-2,4,-2)$,
+\[
+ S_{\rho,K}=2pN+2p^2\sum_{x\prec y\text{ in }D}
+ \sum_{j=0}^{\min(2,n_{xy})} c_j \binom{n_{xy}}{j}p^j(1-p)^{n_{xy}-j},
+\]
+where $N=|X\cap D|$, $n_{xy}$ counts the points of $X$ strictly inside the
+interval (in the ambient sampling region for walls), and $0^0=1$. This is the
+two-dimensional form of the smeared action of \cite[Eqs.~(16)--(17)]{dll} with
+$\epsilon=K/\rho$. Independent thinning of a Poisson process is again Poisson, at
+density $K$, so
+\[
+ \mathbb E S_{\rho,K}=\mathbb E S_K\qquad\text{exactly, for every }\rho\ge K .
+\]
+In the notation of \cite[Eqs.~(18), (22)]{dll} this says that the finite-$\rho$
+correction $E_{K,\rho}$ to the smeared mean vanishes identically; only fluctuations
+and the finite-$K$ bias remain.
+
+\begin{theorem}[Variance of the smeared action]\label{thm:var}
+For every region considered above (null rectangles, kinked or smooth lenses, and
+embedded strips with their ambient sampling box) there is $C=C_D$ such that for all
+$2\le K\le\rho$,
+\begin{equation}
+ \operatorname{Var}(S_{\rho,K})\le C\,\frac{K^2(1+\log K)^2}{\rho}.
+ \label{eq:variance}
+\end{equation}
+\end{theorem}
+
+The bound is an upper bound; its exponent need not be optimal, and nothing is
+claimed about the raw action $S_\rho$.
+
+\begin{proof}
+\emph{The cost of one added point.} For a configuration $Y$ let
+$\Delta_zS=S(Y\cup\{z\})-S(Y)$. Only three kinds of term change: the point count, new
+pairs incident on $z$, and old pairs whose open interval contains $z$. So $|\Delta_zS|$
+is at most a fixed multiple of $1+L_z+Q_z$, where $L_z$ counts incident pairs with
+at most two old interval points and $Q_z$ counts old straddling pairs
+$x\prec z\prec y$ with at most two. Endpoint restrictions may be dropped when
+bounding these counts inside the sampling region, where all relevant intervals are
+full rectangles.
+
+\emph{Second moments.} On a fixed bounding box coordinate area and volume are
+comparable. A Poisson variable with mean $\mu$ is at most two with probability at
+most $Ce^{-\mu/2}$, and by the Cauchy--Schwarz inequality two such low-count events
+have joint probability at most $C\exp[-cK(A_1+A_2)]$, where $A_1,A_2$ are the
+coordinate areas of the two rectangles; this allows any overlap. In the
+multivariate Mecke formula \cite[Thm.~4.4]{last}, prescribed endpoints inside
+another counted interval can only decrease the probability of its low-count event.
+Let $B$ bound both coordinate spans. For $j=0,1$, the substitution $t=ab$ gives
+\[
+ J_j=\int_0^B\!\!\int_0^B(ab)^j e^{-cKab}\,da\,db
+ =\int_0^{B^2}t^j e^{-cKt}\log(B^2/t)\,dt
+ \le C\frac{1+\log K}{K^{j+1}}.
+\]
+An incident pair costs at most $CJ_0$ in its endpoint integral (two possible
+directions). A straddling pair costs at most $CJ_1$, because for spans $a,b$ the
+free lower endpoint ranges over an area at most $ab$ if the rectangle contains
+$z$. Hence $\mathbb EL_z^2\le C(KJ_0+K^2J_0^2)$. For $Q_z^2$, identical pairs
+contribute at most $CK^2J_1$ and four distinct endpoints at most $CK^4J_1^2$. When
+two pairs share their lower endpoint $x$, the integral over a further upper endpoint
+$y\succ z$ of $e^{-cKA(x,y)}$ is at most $CJ_0$, because its rectangle contains the
+one from $z$ to $y$; this case costs at most $CK^3J_0J_1$, and a shared upper
+endpoint is the same. Pairs straddling $z$ cannot share an endpoint in opposite
+roles. Hence $\mathbb E|\Delta_zS(Y)|^2\le C(1+\log K)^2$ uniformly in $z$.
+
+\emph{Poincar\'e inequality.} A point added to $X$ is added to the thinning with
+probability $p$, so $\Delta_zS_{\rho,K}=p\,\mathbb E[\Delta_zS(Y)\mid X]$. Jensen's inequality
+and the Poisson Poincar\'e inequality \cite[Thm.~18.7]{last} at intensity $\rho$
+give
+$\operatorname{Var}S_{\rho,K}\le\rho p^2\int\mathbb E|\Delta_zS(Y)|^2\,dV(z)$, which is
+\eqref{eq:variance} after integrating over the finite sampling volume. All random
+variables have finite second moments, since the action is bounded by a quadratic in
+the total count.
+\end{proof}
+
+\begin{corollary}[Recovery from one sprinkling]\label{cor:recovery}
+(i) For a null rectangle or a (possibly kinked) transverse lens, if $K\to\infty$
+and $K(1+\log K)=o(\sqrt\rho)$, then $S_{\rho,K}$ converges in mean square to
+$\tfrac12\int R\,dV+J_D$; for example $K=\rho^{1/4}$ gives root-mean-square error
+$O(\rho^{-1/4}\log\rho)$. (ii) For an embedded strip and $4K\le\rho$, the two
+evaluations on the same sprinkling
+\begin{equation}
+  \widehat H=2S_{\rho,K}-S_{\rho,4K},\qquad
+  \widehat T=\frac{S_{\rho,4K}-S_{\rho,K}}{\sqrt{\pi K/8}}
+  \label{eq:contrast}
+\end{equation}
+have biases $O(K^{-1/2})$ and $O(K^{-1})$ for $H_D$ and $T$, and standard
+deviations at most $CK(1+\log K)/\sqrt\rho$ and $C\sqrt K(1+\log K)/\sqrt\rho$.
+Both are consistent under the same joint scaling.
+\end{corollary}
+
+\begin{proof}
+Combine the bias from Theorems~\ref{thm:lens}, \ref{thm:kink} and~\ref{thm:wall}
+with \eqref{eq:variance}; the triangle inequality in $L^2$ handles the dependence
+between the two evaluations, so no independence is needed.
+\end{proof}
+
+The combination \eqref{eq:contrast} is a Richardson extrapolation in $\sqrt K$. It
+needs no knowledge of the metric or of the wall slopes; the embedded experiment
+must supply the region membership of the endpoints and the surrounding causal set.
+
+\section{Numerical checks and certified constants}
+\label{sec:tests}
+This section reports finite-density checks of the theorems and states which
+quoted numbers are certified. No numerical value enters any proof.
+
+\paragraph{Curved diamond, lens and strip.}
+The three examples use the metric $f=1+uv$ on $0\le u\le1$. The diamond has
+$0\le v\le1$; the lens has faces $1-u\mp u(1-u)/2$; the strip has walls
+$0.3u+0.05u^2$ and $1.4+0.4u+0.10u^2$. The interval volume
+$hk[1+(u+h/2)(v+k/2)]$ is exact for this metric, and the two-point Poisson
+integral \eqref{eq:geomexact} is evaluated by deterministic Gauss--Legendre
+quadrature, partitioned at the exponential boundary layers. For the strip the
+analytic proper-time term is subtracted.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Density $\lambda$ & Diamond & Spacelike lens & Timelike strip, residual\\
+\midrule
+16    & 2.316249 & 4.862900 & 0.388069\\
+64    & 2.535555 & 8.866454 & 0.589229\\
+256   & 2.636622 & 4.424735 & 0.692443\\
+1024  & 2.674613 & 3.985982 & 0.743961\\
+Limit & 2.693147 & 4.116719 & 0.794771\\
+\bottomrule
+\end{tabular}
+\end{center}
+The limits are $2+\log2$, $\tfrac12\int R\,dV+4$ and $H_D$. The lens values rise
+and then fall past the limit, so finite-density extrapolation alone would be
+misleading; at $\lambda=65536$ the integral gives $4.111964$. Two quadrature orders
+(20 and 30 nodes per panel) agree within $10^{-7}$ for all three columns. With $f=1$
+the same code recovers the exact flat-diamond mean $2(1-e^{-\lambda})$.
+
+\paragraph{A curved kinked lens.}
+To check Theorem~\ref{thm:kink}, keep $f=1+uv$ and the lower face
+$1-u-u(1-u)/2$, and replace the upper face by $1-u+\min(u,1-u)/2$, which has a
+kink at $u=1/2$ and the same joint slopes as the smooth lens; both lenses therefore
+have joint sum $4$. The predicted limit is $4.1415164$. The direct integral gives
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$\lambda$ & 1024 & 4096 & 16384 & 65536 & 262144\\
+\midrule
+Kinked lens & 4.1262 & 4.1306 & 4.1371 & 4.1400 & 4.1410\\
+Smooth lens & 3.9860 & 4.0704 & 4.1015 & 4.1120 & 4.1153\\
+\bottomrule
+\end{tabular}
+\end{center}
+The errors decrease at a rate consistent with $\lambda^{-1}\log\lambda$, and no
+extra term from the kink is visible. The table uses 28 nodes per panel. For the
+kinked lens, orders 20, 28 and 36 agree within $4\times10^{-4}$ at $\lambda=1024$,
+$6\times10^{-5}$ at $\lambda=16384$ and $5\times10^{-6}$ at $\lambda=262144$, below the
+error being measured; for the smooth lens they agree within $10^{-7}$.
+
+\paragraph{Tangency, walls and smearing.}
+The tangency values in Section~\ref{sec:tangency} come from the exact Mellin
+integral, the original Poisson kernel and the Dawson representation
+\eqref{eq:cuspDawson}, which agree where they overlap. The wall values in
+Section~\ref{sec:acceleration} use the exact formula given there. An enumeration of
+all $128$ thinnings of a seven-element order confirms the closed form of
+$S_{\rho,K}$. At $K=8$, $900$ independent flat-diamond sprinklings at each of the
+densities $\rho=32,64,128,256$ gave sample standard deviations $1.935$, $0.922$,
+$0.466$ and $0.269$ for the smeared action, and each sample mean lay within two
+standard errors of $2(1-e^{-8})$. These standard deviations fall faster than the
+bound \eqref{eq:variance} requires, which suggests that it is not sharp.
+
+\paragraph{Certified constants.}
+The quadrature results above are floating-point values and are not
+interval-certified. The closed-form constants quoted in the text are certified with
+ball arithmetic (Arb) or exact rational arithmetic in the supplementary script
+\texttt{certify\_constants.py}: the transform values $\widehat W(3/2)=\sqrt\pi/8$,
+$\widehat W(5/2)=-9\sqrt\pi/16$, $\widehat W(3)=-4$ and $\widehat W'(3)=4\gamma-12$;
+the tangency coefficients $2K_j=2.2720140772$, $1.5948248162$ and $1.2333327710$ for
+$m=2,3,4$ in the flat family; $\Phi_2(1)=1.947375983\pm6\times10^{-10}$, using an
+explicit tail bound for Dawson's integral; $I_0=\pi^{3/2}/4$;
+$\int_0^1(g')^2du=2/105$ and $\sum C[d]=-\sqrt\pi/70$; and the five limits in the
+two tables.
+
+\section{Discussion and open problems}
+\label{sec:discussion}
+This section summarises what the results say about the discrete action and what
+remains open.
+
+\paragraph{What the discrete action sees.}
+For transverse joints the limit of the mean action is the curvature integral plus
+one function of each joint angle. Nothing else about the boundary survives:
+neither the extrinsic curvature of the faces nor their kinks enters. This is
+consistent with Buck et al.'s observation that the BDG action of a flat interval
+contains only a joint term \cite{buck}. The limit is therefore not the standard
+continuum boundary functional of general relativity, which adds to the
+Einstein--Hilbert term the integrated extrinsic curvature of each face and, at each
+joint, a Hayward term linear in the boost parameter between the two normals
+\cite[Eq.~(2.89)]{lmps}; the discrete action replaces the latter by
+$\coth\theta$ and omits the former. When the joint angle closes, the formal
+divergence of $\coth\theta\sim1/\theta$ is replaced by a power of the density fixed
+by the order of contact: the action becomes sensitive to the boundary on the
+mesoscopic scale $\lambda^{-1/(2m)}$, where the width between the faces is
+comparable with the discreteness scale. This is a concrete instance of the
+nonlocality of the BDG construction \cite{sorkin}, and Theorem~\ref{thm:flat}
+shows that no finite amount of Taylor data at the joint can predict it.
+
+\paragraph{Regimes and observables.}
+Theorems~\ref{thm:lens}, \ref{thm:kink} and~\ref{thm:cusp} concern regions that are
+convex for the product order, and causally convex in the ambient spacetime under the
+hypotheses of Lemma~\ref{lem:order}, for which the embedded and isolated regimes coincide. The wall result
+concerns the embedded regime only. An isolated timelike sample discards points
+needed for some intervals, interval volumes become areas of rectangles intersected
+with $D$, and the translation structure used here is lost; DLL report a different
+numerical coefficient in that case \cite[Eq.~(13)]{dll}. The fluctuation result
+concerns the smeared action at an intermediate scale, not the raw action, whose
+fluctuations increase with the density \cite[Sec.~2.7]{dll}.
+
+\paragraph{Relation to other work.}
+The finite-angle and leading timelike coefficients were proposed in \cite{dll}
+from flat examples; the contribution here is a proof for the stated curved classes
+with error control, the kinked-face extension, the finite strip term and the
+tangential and infinitely flat laws. Moradi, Yazdi and Zilh\~ao \cite{moradi}
+analysed fluctuations of the action through correlations between intervals; our
+bound instead uses add-one costs and applies to the smeared action. A public
+research repository \cite{repo} reports restricted higher-dimensional results,
+including a conformal example, under hypotheses and in a dimension different from
+ours. Searches of arXiv and Semantic Scholar (to 2 December 2026), including the
+works citing \cite{dll}, found no other proof of these statements.
+
+\paragraph{Open problems.}
+(1) Faces with null pieces and joints between a null and a spacelike face, which
+would extend \eqref{eq:dllconj} to transverse, piecewise smooth, order-convex
+regions with null as well as spacelike faces in one chart. (2) Individual corner terms where timelike walls meet null or spacelike
+faces, and their dependence on orientation (Remark~\ref{rem:corners}). (3) The
+isolated-regime coefficient and finite term for timelike walls. (4) The sharp
+variance of the smeared action and a central limit theorem. (5) Infinitely flat
+contacts outside the regularly varying class. (6) Higher dimensions, where the
+rectangle structure of intervals is lost and near-null intervals need new control.
+
+\paragraph{AI use and data.}
+This manuscript was prepared with substantial assistance from AI systems,
+including the derivations, the checking code and the drafting; it has been
+checked by AI-assisted review and by the computations described above, not by
+independent human peer review. The supplementary archive contains the scripts
+that produce every number quoted, their outputs, and the certification script.
+
+\begin{thebibliography}{99}
+\bibitem{bd} Benincasa, D. M. T., \& Dowker, F. (2010). The scalar curvature of a
+causal set. \emph{Physical Review Letters, 104}, 181301.
+\url{https://doi.org/10.1103/PhysRevLett.104.181301}
+\bibitem{bds} Benincasa, D. M. T., Dowker, F., \& Schmitzer, B. (2011).
+The random discrete action for two-dimensional spacetime.
+\emph{Classical and Quantum Gravity, 28}, 105018.
+\url{https://doi.org/10.1088/0264-9381/28/10/105018}
+\bibitem{buck} Buck, M., Dowker, F., Jubb, I., \& Surya, S. (2015). Boundary terms
+for causal sets. \emph{Classical and Quantum Gravity, 32}, 205004.
+\url{https://doi.org/10.1088/0264-9381/32/20/205004}
+\bibitem{dowker} Dowker, F. (2021). Boundary contributions in the causal set action.
+\emph{Classical and Quantum Gravity, 38}, 075018.
+\url{https://doi.org/10.1088/1361-6382/abc2fd}
+\bibitem{mw} Machet, L., \& Wang, J. (2021). On the continuum limit of
+Benincasa--Dowker--Glaser causal set action. \emph{Classical and Quantum Gravity, 38}, 015010.
+\url{https://doi.org/10.1088/1361-6382/abc274}
+\bibitem{dll} Dowker, F., Liu, R., \& Lloyd-Jones, D. (2025). Timelike boundary and
+corner terms in the causal set action. \emph{Classical and Quantum Gravity, 42}, 205006.
+\url{https://doi.org/10.1088/1361-6382/ae0be5}. Equation and section numbers refer
+to arXiv:2501.00139v2.
+\bibitem{lmps} Lehner, L., Myers, R. C., Poisson, E., \& Sorkin, R. D. (2016).
+Gravitational action with null boundaries. \emph{Physical Review D, 94}, 084046.
+\url{https://doi.org/10.1103/PhysRevD.94.084046}
+\bibitem{moradi} Moradi, H., Yazdi, Y. K., \& Zilh\~ao, M. (2025). Fluctuations and correlations
+in causal set theory. \emph{Classical and Quantum Gravity, 42}, 045017.
+\url{https://doi.org/10.1088/1361-6382/adacd4}
+\bibitem{sorkin} Sorkin, R. D. (2007). Does locality fail at intermediate
+length-scales? arXiv:gr-qc/0703099. \url{https://arxiv.org/abs/gr-qc/0703099}
+\bibitem{sorkinangle} Sorkin, R. D. (2019). Lorentzian angles and trigonometry
+including lightlike vectors. arXiv:1908.10022.
+\url{https://arxiv.org/abs/1908.10022}
+\bibitem{surya} Surya, S. (2019). The causal set approach to quantum gravity.
+\emph{Living Reviews in Relativity, 22}, 5.
+\url{https://doi.org/10.1007/s41114-019-0023-1}
+\bibitem{last} Last, G., \& Penrose, M. (2017). \emph{Lectures on the Poisson process}.
+Cambridge University Press. \url{https://doi.org/10.1017/9781316104477}
+\bibitem{repo} q5m-ai. (2026). \emph{Continuum limits, formal proofs, and emergent
+dynamics in causal set theory} [Public research repository, commit 99a48ae, 29 November 2026].
+\url{https://github.com/q5m-ai/causal-sets}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+lambda=1e3  E S - sqrt(pi lambda) = -0.00149626306626  times lambda = -1.49626306626
+lambda=1e4  E S - sqrt(pi lambda) = -0.000149962513119  times lambda = -1.49962513119
+lambda=1e5  E S - sqrt(pi lambda) = -1.49996250131e-5  times lambda = -1.49996250131
+strip_check: PASSED (constant term zero; next term -3/(2 lambda))

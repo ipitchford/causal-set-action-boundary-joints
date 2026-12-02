@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  certificates:
+    name: Manifest; certified constants, strip, tangency, walls and sampling under python -O; negative controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install pinned packages
+        run: python3 -m pip install --quiet -r requirements.txt
+      - name: Run in a fresh copy (cwd = package root) and compare with the shipped outputs
+        run: |
+          set -e
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/out"; cp -R code tools "$D/"; cd "$D"
+          python3 -I -c 'import sys, numpy, scipy, mpmath, flint; print(sys.version); print("numpy", numpy.__version__, "scipy", scipy.__version__, "mpmath", mpmath.__version__, "python-flint", flint.__version__)'
+          python3 -I -B -O code/certify_constants.py --output out/constants.json > out/certify_constants.txt
+          python3 -I -B -O code/strip_check.py       > out/strip_check.txt
+          python3 -I -B -O code/tangency_check.py    > out/tangency.txt
+          python3 -I -B -O code/flat_contact.py      > out/flat_contact.csv
+          python3 -I -B -O code/wall_acceleration.py > out/wall-acceleration.txt
+          python3 -I -B -O code/sampling_check.py    > out/sampling.txt
+          grep -q "ALL CHECKS PASSED" out/certify_constants.txt
+          grep -q "strip_check: PASSED" out/strip_check.txt
+          # Exact files byte for byte; float quadrature within the declared per-file tolerances (tools/compare_outputs.py).
+          for f in constants.json certify_constants.txt strip_check.txt tangency.txt flat_contact.csv wall-acceleration.txt sampling.txt; do
+            python3 -I -B -O tools/compare_outputs.py "$GITHUB_WORKSPACE/results/$f" "out/$f"
+          done
+      - name: Negative controls (each sabotaged copy must exit 1 under -O)
+        run: |
+          set -e
+          D="$RUNNER_TEMP/neg"; mkdir -p "$D"; cp code/certify_constants.py code/strip_check.py tools/compare_outputs.py results/quadrature-20.txt "$D/"; cd "$D"
+          sed -i 's/{2: "2.27201407718"}/{2: "2.27201407818"}/' certify_constants.py                            # quoted tangency coefficient
+          sed -i 's/if abs(last + mp.mpf(3) \/ 2) > 1e-2:/if abs(last + mp.mpf(3) \/ 2) > 1e-9:/' strip_check.py   # strip tolerance below the O(1/lambda^2) residual
+          for f in certify_constants.py strip_check.py; do ! cmp -s $f "$GITHUB_WORKSPACE/code/$f"; done
+          for f in certify_constants.py strip_check.py; do
+            if python3 -I -B -O $f > $f.out 2>&1; then echo "$f accepted a sabotaged check"; exit 1; fi
+            grep -q "FAILED" $f.out; echo "$f: sabotage rejected"
+          done
+          mkdir bad; sed 's/2.674612938/2.674622938/' quadrature-20.txt > bad/quadrature-20.txt; ! cmp -s quadrature-20.txt bad/quadrature-20.txt
+          if python3 -I -B -O compare_outputs.py quadrature-20.txt bad/quadrature-20.txt; then echo "comparator accepted a 1e-5 change"; exit 1; fi
+          echo "negative controls fired"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"
+  quadrature:
+    name: Quadrature tables and kinked lens under python -O
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned packages
+        run: python3 -m pip install --quiet -r requirements.txt
+      - name: Run in a fresh copy (cwd = package root) and compare with the shipped outputs
+        run: |
+          set -e
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/out"; cp -R code tools "$D/"; cd "$D"
+          python3 -I -c 'import sys; print(sys.version)'
+          python3 -I -B -O code/kink_check.py --densities 1024 4096 16384 65536 262144 > out/kink_check.txt
+          python3 -I -B -O code/check.py --order 20 > out/quadrature-20.txt
+          python3 -I -B -O code/check.py --order 30 > out/quadrature-30.txt
+          python3 -I -B -O code/check.py --order 18 --case lens --densities 4096 16384 65536 > out/lens-18.txt
+          python3 -I -B -O code/check.py --order 26 --case lens --densities 4096 16384 65536 > out/lens-26.txt
+          for f in kink_check.txt quadrature-20.txt quadrature-30.txt lens-18.txt lens-26.txt; do
+            python3 -I -B -O tools/compare_outputs.py "$GITHUB_WORKSPACE/results/$f" "out/$f"
+          done
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"

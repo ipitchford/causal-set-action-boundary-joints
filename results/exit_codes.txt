@@ -1,0 +1,11 @@
+certify_constants.txt exit 0
+kink_check.txt exit 0
+strip_check.txt exit 0
+quadrature-20.txt exit 0
+quadrature-30.txt exit 0
+lens-18.txt exit 0
+lens-26.txt exit 0
+tangency.txt exit 0
+flat_contact.csv exit 0
+wall-acceleration.txt exit 0
+sampling.txt exit 0

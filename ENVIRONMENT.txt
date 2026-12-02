@@ -1,0 +1,25 @@
+Release replay environment (2 December 2026, macOS arm64 host)
+Interpreter (printed inside the run, not assumed): uv-managed CPython 3.11.14, invoked as
+  uv run -q --python 3.11 --with numpy==2.3.5 --with scipy==1.17.0 --with matplotlib==3.10.7 --with mpmath==1.3.0 --with python-flint==0.7.1 python3 -I -B -O <script>
+with packages numpy 2.3.5, scipy 1.17.0, mpmath 1.3.0, python-flint 0.7.1 (Arb ball arithmetic), matplotlib 3.10.7
+(also printed inside the run). matplotlib is used only by code/figures.py. No compiler. The only random numbers are in
+code/sampling_check.py, which uses a fixed seed.
+Working directory: the package root. Flags: -I -B -O for every script (checks are explicit and exit non-zero, never assert).
+Run time on one CPU: about two minutes for all eleven commands in README.md; the slowest are code/check.py at order 30
+and code/kink_check.py, each well under a minute.
+GitHub CI: ubuntu-latest, actions/setup-python 3.11, pip install -r requirements.txt. Two parallel jobs on every push:
+"certificates" (manifest; certify_constants, strip_check, tangency_check, flat_contact, wall_acceleration,
+sampling_check; comparison with results/; negative controls) and "quadrature" (kink_check and the four check.py runs;
+comparison with results/).
+Comparison policy (CI, README, this file and REPLAY_RECEIPT.md): tools/compare_outputs.py compares each regenerated
+output with results/ byte for byte first. The interval/rational certificate (constants.json, certify_constants.txt), the
+multiple-precision strip check (strip_check.txt) and the seeded sampling check (sampling.txt) must match byte for byte.
+For the floating-point quadrature outputs only, a decimal token may differ by at most tol * max(1, |x|), with tol declared
+per file: quadrature-20/30 and lens-18/26 1e-6; kink_check 5e-4; wall-acceleration 1e-6; tangency and flat_contact
+1e-8. Each tolerance is below the precision at which the value is quoted in the paper. Labels, column names, integers and
+verdict lines are compared exactly. No output prints interpreter, environment or timing fields, so none are excluded;
+results/interpreter.txt and results/exit_codes.txt record the archived run and are not compared. The macOS release
+replay matched every file byte for byte.
+Negative controls (exact changes, each larger than any tolerance in use): certify_constants.py quoted coefficient
+2.27201407718 -> 2.27201407818; strip_check.py acceptance tolerance 1e-2 -> 1e-9 (below the O(1/lambda^2) residual
+3.75e-5 at lambda = 1e5); and, in CI, a change of 1e-5 in one quadrature-table value, which the comparator must reject.

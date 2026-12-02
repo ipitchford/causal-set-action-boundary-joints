@@ -1,0 +1,20 @@
+W_hat(3/2) - sqrt(pi)/8                    [+/- 2.10e-61]  
+W_hat(5/2) + 9 sqrt(pi)/16                 [+/- 3.75e-60]  
+W_hat(3)                                   -4.000000000000000000000000  quoted -4 ok
+W_hat'(3) - (4 gamma - 12)                 [+/- 1.56e-60]  
+Mellin integral at 3/2 minus sqrt(pi)/8 (ball) [+/- 7.48e-22]  
+2 K_j, m=2                                 [2.272014077182835528643167 +/- 6.30e-26]  quoted 2.27201407718 ok
+2 K_j, m=3                                 [1.594824816164909771732446 +/- 4.29e-25]  
+2 K_j, m=4                                 [1.233332770989207115546822 +/- 9.97e-26]  
+tail lemma: e/2 - int_0^1 e^{t^2} (<0)     [-0.1035108316776589911239049 +/- 4.89e-26]  
+tail lemma: upper sign at sqrt3 (>0)       [0.4178410742708325590211397 +/- 1.20e-27]  
+Phi_2(1)                                   [1.947375983 +/- 5.17e-10]  quoted 1.9473759834 ok
+I_0 - pi^{3/2}/4                           [+/- 8.68e-60]  
+int_0^1 (dg/du)^2 du (exact rational)      2/105
+sum C[d]                                   [-0.02532076929865022896140239 +/- 2.62e-27]  quoted -0.02532077 ok
+sum C[d] + sqrt(pi)/70                     [+/- 1.28e-61]  
+diamond limit 2 + log 2                    [2.693147180559945309417232 +/- 1.22e-25]  quoted 2.693147 ok
+curved lens limit                          [4.116718904415047453075739 +/- 2.18e-25]  quoted 4.116719 ok
+kinked lens limit                          [4.141516403289855868949357 +/- 4.85e-25]  quoted 4.1415164 ok
+strip curvature term H_D                   [0.7947705406151952691755447 +/- 4.04e-26]  quoted 0.794771 ok
+certify_constants: ALL CHECKS PASSED

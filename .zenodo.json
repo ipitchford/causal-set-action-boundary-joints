@@ -1,0 +1,109 @@
+{
+ "title": "What the causal set action measures at a spacetime boundary",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Causal set theory treats spacetime at the smallest scales as a scatter of events together with the knowledge of which event can influence which. To test it, one scatters points at random (a Poisson sprinkling of density &lambda;) through a known spacetime, keeps only their cause-and-effect order, and asks whether the order recovers the geometry. The key quantity is the Benincasa&ndash;Dowker&ndash;Glaser action, a signed count of pairs of events with 0, 1 or 2 events between them. In two dimensions the bulk curvature term is almost topological, so what the action records at boundaries and corners is most of the story. In 2025 Dowker, Liu and Lloyd-Jones conjectured from flat examples that each joint between a past and a future spacelike boundary contributes coth of the Lorentzian angle (their Eq. 67), and found that timelike boundaries make the action grow like the square root of the density.</p><p><strong>Results</strong> (one double-null chart of a two-dimensional spacetime with an arbitrary smooth positive conformal factor). (1) The coth-angle formula holds, with error O(&lambda;<sup>-1</sup>log&nbsp;&lambda;), which is attained, for every lens-shaped region bounded by one past and one future spacelike face that are piecewise smooth and meet transversally at two joints; kinks inside a face contribute nothing, so the class contains the lozenges and spacelike triangles from which the conjecture was inferred. (2) When the faces meet tangentially with contact of order m &ge; 2, the mean action grows like &lambda;<sup>(m-1)/(2m)</sup> with an explicit positive coefficient (&lambda;<sup>1/4</sup> with coefficient 2.2720 for a flat quadratic contact at both joints); an exactly solvable family shows how a small opening angle cuts this growth off, and infinitely flat contacts with identical Taylor series can give different logarithmic laws. (3) For two timelike walls with null end caps, in the embedded regime in which interval points outside the region are counted, the mean is &radic;(&pi;/8) &times; &lambda;<sup>1/2</sup> &times; proper time plus the curvature term, with no net contribution from the four corners; in flat space the next term penalises accelerating walls. (4) A variance bound for the conditionally smeared action shows that one dense sprinkling suffices at an intermediate smearing scale.</p><p><strong>Limits.</strong> Two dimensions and the intrinsic order of one double-null chart only (equal to the ambient causal order under a stated convexity condition). Faces with null pieces other than null rectangles, joints between null and spacelike faces, individual corner terms for timelike walls and the isolated regime (outside points removed) remain open. The variance bound is not sharp and says nothing about the unsmeared action. Quadrature tables are floating-point values; the quoted closed-form constants are interval-certified. Credit: Dowker, Liu and Lloyd-Jones (the conjecture, the flat examples, the coefficient &radic;(&pi;/8) and the use of smearing); Benincasa, Dowker and Schmitzer and Buck, Dowker, Jubb and Surya (the flat diamond and joint-volume results); Sorkin (smearing and Lorentzian angles).</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF, one figure); nine Python programs: an interval-arithmetic (Arb) and exact-rational certification of the quoted constants, and deterministic quadrature and seeded sampling checks of the theorems at finite density; their outputs; a machine-readable index; a research-gate record; a review summary; a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs with interval-certified constants and floating-point finite-density checks. Internal AI-assisted review only: a five-role Claude review panel, an AI-assisted adversarial review and a later proof audit by Codex (gpt-6-astra), one revision round with extensions, a re-review with proof audit, and clean replays with negative controls. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-02",
+ "keywords": [
+  "causal sets",
+  "causal set action",
+  "Benincasa-Dowker-Glaser action",
+  "boundary terms",
+  "Lorentzian angle",
+  "continuum limit",
+  "Poisson sprinkling",
+  "Mellin transform",
+  "discrete quantum gravity"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, figure, data, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/causal-set-action-boundary-joints/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/causal-set-action-boundary-joints/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/q5m-ai/causal-sets",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1103/physrevlett.104.181301",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/0264-9381/28/10/105018",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/0264-9381/32/20/205004",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/abc2fd",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/abc274",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/ae0be5",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/physrevd.94.084046",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/adacd4",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s41114-019-0023-1",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/9781316104477",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:gr-qc/0703099",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:1908.10022",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2501.00139",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}
